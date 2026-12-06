@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aventura Docker: De la Dockerfile la Microservicii</title>
+    <title>Docker Academy: De la Zero la Microservicii pe Windows</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -51,6 +51,20 @@
             background-color: rgba(2, 132, 199, 0.14);
             border-left-color: #0284c7;
         }
+        .tree-item {
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .tree-item:hover {
+            background-color: #e0f2fe;
+        }
+        .tree-item.active {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .tree-item.active span, .tree-item.active i {
+            color: #ffffff !important;
+        }
         .layer-block {
             transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
@@ -67,7 +81,6 @@
         body.teacher-mode .teacher-hint {
             display: block;
         }
-        /* Custom scrollbar for terminal */
         .terminal-scroll::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -95,25 +108,25 @@
                     </div>
                     <div>
                         <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 block leading-none">Docker Academy</span>
-                        <span class="text-xs font-semibold text-sky-600">Quest Interactiv • 5 Misiuni Practice</span>
+                        <span class="text-xs font-semibold text-sky-600">De la Zero pe Windows • 3 Microservicii</span>
                     </div>
                 </div>
 
-                <!-- XP & Mission Progress Bar -->
+                <!-- XP & Mission Progress Bar (0 / 600 XP) -->
                 <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-2xl flex-1 max-w-md mx-2">
                     <div class="flex items-center gap-1.5 shrink-0">
                         <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
                             <i data-lucide="zap" class="w-3.5 h-3.5 fill-amber-500"></i>
                         </span>
-                        <span class="text-xs font-extrabold text-slate-900"><span id="xp-display" class="text-sky-600">0</span> / 500 XP</span>
+                        <span class="text-xs font-extrabold text-slate-900"><span id="xp-display" class="text-sky-600">0</span> / 600 XP</span>
                     </div>
                     <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
                         <div id="xp-bar" class="bg-gradient-to-r from-[#0284c7] via-emerald-500 to-amber-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
-                    <span id="missions-count" class="text-[11px] font-bold text-slate-500 shrink-0">0/5</span>
+                    <span id="missions-count" class="text-[11px] font-bold text-slate-500 shrink-0">0/6</span>
                 </div>
 
-                <!-- Teacher Mode Toggle & Quick Nav -->
+                <!-- Teacher Mode Toggle -->
                 <div class="flex items-center gap-2">
                     <button id="btn-teacher-mode" onclick="toggleTeacherMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
                         <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-indigo-600"></i>
@@ -124,77 +137,85 @@
 
             <!-- Chapter Pills Sub-bar -->
             <nav class="flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-100 text-xs font-semibold">
-                <a href="#sec-windows" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 whitespace-nowrap transition flex items-center gap-1.5">
-                    <span id="nav-dot-1" class="w-2 h-2 rounded-full bg-slate-400"></span> Cap 1: Windows & WSL
+                <a href="#sec-zero" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 whitespace-nowrap transition flex items-center gap-1.5">
+                    <span id="nav-dot-1" class="w-2 h-2 rounded-full bg-slate-400"></span> Cap 0: Windows, WSL & VS Code
+                </a>
+                <a href="#sec-structure" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 whitespace-nowrap transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span> Cap 1: Arhitectura Fișierelor
                 </a>
                 <a href="#sec-dockerfile" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 whitespace-nowrap transition flex items-center gap-1.5">
                     <span id="nav-dot-2" class="w-2 h-2 rounded-full bg-slate-400"></span> Cap 2: Dockerfile
                 </a>
                 <a href="#sec-compose" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 whitespace-nowrap transition flex items-center gap-1.5">
-                    <span id="nav-dot-3" class="w-2 h-2 rounded-full bg-slate-400"></span> Cap 3: Compose & Simulator
+                    <span id="nav-dot-3" class="w-2 h-2 rounded-full bg-slate-400"></span> Cap 3: Simulator 3 Servicii
                 </a>
                 <a href="#sec-lab" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 whitespace-nowrap transition flex items-center gap-1.5">
                     <span id="nav-dot-4" class="w-2 h-2 rounded-full bg-slate-400"></span> Cap 4: Laborator VS Code
                 </a>
                 <a href="#sec-quiz" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 whitespace-nowrap transition flex items-center gap-1.5">
-                    <span id="nav-dot-5" class="w-2 h-2 rounded-full bg-slate-400"></span> Cap 5: Boss Battle
+                    <span id="nav-dot-6" class="w-2 h-2 rounded-full bg-slate-400"></span> Cap 5: Boss Battle
                 </a>
             </nav>
         </div>
     </header>
 
     <!-- Hero Banner -->
-    <section class="relative overflow-hidden bg-white border-b border-slate-200 pt-8 pb-10">
+    <section class="relative overflow-hidden bg-white border-b border-slate-200 pt-7 pb-9">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 space-y-4">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold uppercase tracking-wider">
-                        <i data-lucide="gamepad-2" class="w-4 h-4 text-amber-600"></i>
-                        Format Agile: 3 Min Explicație • 3 Min Misiune • Demo Live
+                        <i data-lucide="rocket" class="w-4 h-4 text-amber-600"></i>
+                        Ghid Complet de la Zero • 6 Misiuni • 600 XP
                     </div>
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                        Construiește, Sparge și Repară <span class="text-[#0284c7]">Containere Docker</span> în <span class="text-emerald-600">Python</span>!
+                        Construiește o Aplicație cu <span class="text-[#0284c7]">3 Servicii Docker</span> pe Windows!
                     </h1>
                     <p class="text-base text-slate-600 leading-relaxed max-w-2xl">
-                        Fiecare capitol are o <strong>Misiune Practică (+100 XP)</strong> și un <strong>Demo Time</strong>. Rezolvă bug-urile, pornește microserviciile și strânge toate cele <strong>500 XP</strong> pentru titlul de <em>Docker Junior Architect</em>!
+                        Pornim de la un folder complet gol pe calculatorul tău, verificăm <strong>WSL 2</strong> și <strong>Docker Desktop</strong>, creăm 3 microservicii (<code>web</code>, <code>worker</code> și <code>redis</code>) și le activăm pe rând din terminalul VS Code!
                     </p>
                     <div class="flex flex-wrap gap-3 pt-1">
-                        <a href="#sec-windows" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white font-bold shadow-md shadow-sky-200 transition">
-                            Start Misiunea 1
+                        <a href="#sec-zero" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white font-bold shadow-md shadow-sky-200 transition">
+                            Pasul 0: Deschide Terminalul
                             <i data-lucide="arrow-down" class="w-4 h-4"></i>
                         </a>
                         <a href="#sec-compose" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold transition">
-                            <i data-lucide="play-circle" class="w-4 h-4 text-rose-500"></i>
-                            Deschide Simulatorul
+                            <i data-lucide="play-circle" class="w-4 h-4 text-emerald-600"></i>
+                            Simulator 3 Servicii
                         </a>
                     </div>
                 </div>
 
-                <!-- Visual Concept Card -->
+                <!-- Architecture Overview Card -->
                 <div class="lg:col-span-5">
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Regulile Jocului</span>
-                            <span class="text-xl">🐳 ⚡ 🏆</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Ce vei construi azi</span>
+                            <span class="text-lg">🌐 + ⚙️ + 🗄️</span>
                         </div>
-                        <h3 class="text-base font-bold text-slate-900">Cum câștigi cele 500 XP astăzi:</h3>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="bg-white p-3 rounded-xl border border-slate-200">
-                                <div class="text-sky-600 font-bold text-xs mb-1 flex items-center gap-1.5">
-                                    <i data-lucide="file-code-2" class="w-4 h-4"></i> Imagine (Image)
+                        <h3 class="text-base font-bold text-slate-900">Echipa noastră de 3 Containere:</h3>
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 font-bold flex items-center justify-center shrink-0">1</span>
+                                <div>
+                                    <strong class="text-slate-900">web (Python Flask)</strong>
+                                    <p class="text-slate-500">Primește vizitatori în browser și trimite misiuni secrete în coadă.</p>
                                 </div>
-                                <p class="text-[11px] text-slate-600">Este <strong>rețeta / matrița</strong>. Conține Python, librăriile și codul tău înghețate în timp.</p>
                             </div>
-                            <div class="bg-white p-3 rounded-xl border border-slate-200">
-                                <div class="text-emerald-600 font-bold text-xs mb-1 flex items-center gap-1.5">
-                                    <i data-lucide="box" class="w-4 h-4"></i> Container
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 font-bold flex items-center justify-center shrink-0">2</span>
+                                <div>
+                                    <strong class="text-slate-900">redis (Bază de date rapidă)</strong>
+                                    <p class="text-slate-500">Ține scorul vizitelor și lista de misiuni între cele două servicii Python.</p>
                                 </div>
-                                <p class="text-[11px] text-slate-600">Este <strong>cutia vie</strong> care rulează efectiv aplicația pornind de la acea rețetă.</p>
                             </div>
-                        </div>
-                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2.5">
-                            <i data-lucide="mic" class="w-4 h-4 text-amber-600 shrink-0"></i>
-                            <span><strong>Demo Time:</strong> La finalul fiecărei misiuni, dai Share Screen 30 secunde și îi arăți profesorului dovada!</span>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 font-bold flex items-center justify-center shrink-0">3</span>
+                                <div>
+                                    <strong class="text-slate-900">worker (Robot Python în fundal)</strong>
+                                    <p class="text-slate-500">Citește misiunile din Redis și le procesează automat în fundal!</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -206,15 +227,15 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-20">
 
         <!-- ========================================================= -->
-        <!-- CAPITOLUL 1: PREGĂTIREA PE WINDOWS (WSL 2 & DOCKER DESKTOP) -->
+        <!-- CAPITOLUL 0: DE LA ZERO PE WINDOWS (WSL, DOCKER, VS CODE) -->
         <!-- ========================================================= -->
-        <section id="sec-windows" class="scroll-mt-28 space-y-6">
+        <section id="sec-zero" class="scroll-mt-28 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 font-extrabold flex items-center justify-center text-lg">1</span>
+                    <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 font-extrabold flex items-center justify-center text-lg">0</span>
                     <div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 1: Windows, WSL 2 & Docker Desktop</h2>
-                        <p class="text-sm text-slate-500">Cum rulează containerele Linux pe calculatorul tău cu Windows</p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 0: Pregătirea pe Windows (De la zero!)</h2>
+                        <p class="text-sm text-slate-500">Verificăm WSL 2, verificăm Docker Desktop, creăm folderul proiectului și deschidem Terminalul Integrat</p>
                     </div>
                 </div>
                 <span id="badge-m1" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
@@ -222,105 +243,239 @@
                 </span>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Explanation Card -->
-                <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
-                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 flex items-start gap-3">
-                        <div class="p-2 bg-sky-100 text-sky-700 rounded-lg shrink-0 mt-0.5">
-                            <i data-lucide="cpu" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-sky-950 text-sm">WSL 2 vs. AWS — Care e diferența?</h3>
-                            <p class="text-xs sm:text-sm text-sky-900 mt-1 leading-relaxed">
-                                Containerele Docker au fost create pentru <strong>Linux</strong>. Ca să meargă pe Windows, folosim <strong>WSL 2</strong> (<em>Windows Subsystem for Linux</em>) — un mini-Linux ascuns chiar în Windows-ul tău! (<em>AWS</em> este cloud-ul de la Amazon de pe internet, pe când <em>WSL 2</em> rulează local, direct pe PC-ul tău).
-                            </p>
-                        </div>
+            <!-- 4 Step-by-Step Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Step 1: Check WSL 2 -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 font-bold text-xs">Pasul 0.1 • Motorul Linux</span>
+                        <i data-lucide="cpu" class="w-5 h-5 text-sky-600"></i>
                     </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <span class="text-[11px] font-bold text-slate-400 uppercase">1. Sistemul Tău</span>
-                            <p class="font-bold text-slate-900 text-sm mt-0.5">Windows 10/11</p>
-                            <p class="text-xs text-slate-600 mt-1">Unde ai VS Code și Browser-ul.</p>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
-                            <span class="text-[11px] font-bold text-sky-600 uppercase">2. Motorul Linux</span>
-                            <p class="font-bold text-slate-900 text-sm mt-0.5">WSL 2</p>
-                            <p class="text-xs text-slate-600 mt-1">Traducătorul invizibil pentru containere.</p>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                            <span class="text-[11px] font-bold text-emerald-700 uppercase">3. Panoul de Control</span>
-                            <p class="font-bold text-slate-900 text-sm mt-0.5">Docker Desktop</p>
-                            <p class="text-xs text-slate-600 mt-1">Balena albastră care pornește totul.</p>
-                        </div>
+                    <h3 class="font-extrabold text-slate-900 text-base">Verifică dacă WSL 2 este activ pe Windows</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Docker are nevoie de un mic nucleu Linux în Windows numit <strong>WSL 2</strong>. Deschide <strong>PowerShell</strong> sau <strong>Command Prompt</strong> (apasă tasta <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded">Win</kbd>, scrie <code>cmd</code> și apasă Enter) și rulează:
+                    </p>
+                    <div class="p-3 rounded-xl bg-slate-900 text-slate-100 flex items-center justify-between gap-2">
+                        <code class="text-xs font-mono text-emerald-400">wsl --status</code>
+                        <button onclick="copyText('wsl --status', this)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-white transition shrink-0">Copiază</button>
                     </div>
-
-                    <!-- Checklist -->
-                    <div class="pt-2 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Verificare Rapidă</span>
-                            <span id="checklist-badge" class="text-xs font-bold text-sky-600">0 / 2 bifate</span>
-                        </div>
-                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-sky-300 cursor-pointer bg-slate-50/70">
-                            <input type="checkbox" class="win-check w-4 h-4 accent-[#0284c7]" onchange="updateChecklist()">
-                            <span class="text-xs sm:text-sm font-medium text-slate-800">Docker Desktop este deschis și scrie <code class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">Engine running</code> (verde).</span>
-                        </label>
-                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-sky-300 cursor-pointer bg-slate-50/70">
-                            <input type="checkbox" class="win-check w-4 h-4 accent-[#0284c7]" onchange="updateChecklist()">
-                            <span class="text-xs sm:text-sm font-medium text-slate-800">Am deschis un Terminal în Windows sau VS Code (<kbd class="px-1.5 py-0.5 text-xs bg-white border border-slate-300 rounded">Ctrl + `</kbd>).</span>
-                        </label>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                        <strong>Ce trebuie să vezi:</strong> <code>Default Version: 2</code>. (Dacă vrei să vezi și distro-urile instalate, poți rula <code>wsl -l -v</code>).
                     </div>
                 </div>
 
-                <!-- MISIUNEA 1: Terminal Speedrun -->
-                <div class="lg:col-span-6 bg-amber-50/60 border-2 border-amber-300 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold uppercase">
-                                <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Misiunea 1: Terminal Speedrun
-                            </span>
-                            <span class="text-xs font-bold text-amber-800">Timp: ~3 min</span>
+                <!-- Step 2: Check Docker Desktop & CLI -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-xs">Pasul 0.2 • Balena Docker</span>
+                        <i data-lucide="container" class="w-5 h-5 text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base">Verifică dacă Docker Desktop rulează</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Pornește aplicația <strong>Docker Desktop</strong> din Start Menu și așteaptă până când în colțul din stânga-jos scrie <strong>Engine running</strong>. Apoi verifică în terminal cu două comenzi:
+                    </p>
+                    <div class="space-y-2">
+                        <div class="p-2.5 rounded-xl bg-slate-900 text-slate-100 flex items-center justify-between gap-2">
+                            <code class="text-xs font-mono text-sky-400">docker --version</code>
+                            <button onclick="copyText('docker --version', this)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-white transition shrink-0">Copiază</button>
                         </div>
-                        <h3 class="text-lg font-extrabold text-slate-900">Trezește primul tău container pe Windows!</h3>
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            Rulează comanda de mai jos în terminalul tău. Docker va descărca o mini-imagine de test și va afișa un mesaj secret de salut!
-                        </p>
+                        <div class="p-2.5 rounded-xl bg-slate-900 text-slate-100 flex items-center justify-between gap-2">
+                            <code class="text-xs font-mono text-emerald-400">docker ps</code>
+                            <button onclick="copyText('docker ps', this)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-white transition shrink-0">Copiază</button>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500">
+                        <code>docker ps</code> arată lista containerelor active acum. Dacă afișează un tabel gol (<code>CONTAINER ID | IMAGE...</code>) fără erori roșii, Docker e 100% pregătit!
+                    </p>
+                </div>
 
-                        <!-- Copyable command -->
+                <!-- Step 3: Create Project Folder from Scratch -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs">Pasul 0.3 • Folderul Proiectului</span>
+                        <i data-lucide="folder-plus" class="w-5 h-5 text-indigo-600"></i>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base">Creează folderul <code class="text-indigo-600">proiect-docker</code> și deschide VS Code</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Rulează pe rând aceste comenzi în terminal ca să creezi folderul principal, cele două sub-foldere pentru servicii (<code>web</code> și <code>worker</code>) și să deschizi totul direct în VS Code:
+                    </p>
+                    <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-emerald-400">mkdir proiect-docker &amp;&amp; cd proiect-docker</span>
+                            <button onclick="copyText('mkdir proiect-docker && cd proiect-docker', this)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-sans text-white">Copiază</button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sky-400">mkdir web worker</span>
+                            <button onclick="copyText('mkdir web worker', this)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-sans text-white">Copiază</button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-amber-300">code .</span>
+                            <button onclick="copyText('code .', this)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-sans text-white">Copiază</button>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500">
+                        Sfat: <code>code .</code> (cu punct la final!) deschide folderul curent direct în Visual Studio Code.
+                    </p>
+                </div>
+
+                <!-- Step 4: VS Code Integrated Terminal -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 font-bold text-xs">Pasul 0.4 • Terminalul Integrat VS Code</span>
+                        <i data-lucide="terminal-square" class="w-5 h-5 text-purple-600"></i>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base">Cum folosești Terminalul Integrat din VS Code</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Ca să nu mai sari între ferestre, VS Code are propriul terminal jos în pagină:
+                    </p>
+                    <ul class="text-xs text-slate-700 space-y-1.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <li class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded bg-purple-100 text-purple-700 font-bold flex items-center justify-center shrink-0">1</span>
+                            <span>Apasă scurtătura <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono">Ctrl + ~</kbd> (tasta de sub Esc) sau din meniul de sus: <strong>Terminal → New Terminal</strong>.</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded bg-purple-100 text-purple-700 font-bold flex items-center justify-center shrink-0">2</span>
+                            <span>Verifică în terminal că calea se termină cu <code>...\proiect-docker&gt;</code>.</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded bg-purple-100 text-purple-700 font-bold flex items-center justify-center shrink-0">3</span>
+                            <span>Aici vei rula toate comenzile <code>docker compose</code> de astăzi!</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MISIUNEA 1: Setup & Hello World Verification -->
+            <div class="bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold uppercase">
+                        <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Misiunea 1: Trezește Motorul Docker (+100 XP)
+                    </span>
+                    <span class="text-xs font-bold text-amber-900">Timp: ~3 minute</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-7 space-y-2.5">
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            În <strong>Terminalul Integrat din VS Code</strong> (în folderul <code>proiect-docker</code>), rulează comanda de test de mai jos. Docker va descărca o imagine minusculă și va afișa un mesaj de bun venit:
+                        </p>
                         <div class="p-3 rounded-xl bg-slate-900 text-slate-100 flex items-center justify-between gap-2">
-                            <code class="text-xs sm:text-sm font-mono text-emerald-400">docker run hello-world</code>
-                            <button onclick="copyText('docker run hello-world', this)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition shrink-0">
+                            <code class="text-xs sm:text-sm font-mono text-emerald-400">docker run --rm hello-world</code>
+                            <button onclick="copyText('docker run --rm hello-world', this)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition shrink-0">
                                 Copiază comanda
                             </button>
                         </div>
-
-                        <!-- Verification Input -->
-                        <div class="bg-white border border-amber-200 rounded-xl p-4 space-y-2.5">
-                            <label class="block text-xs font-bold text-slate-800">
-                                🔍 Care este prima propoziție în engleză pe care o afișează containerul în terminal?
-                            </label>
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <input id="m1-input" type="text" placeholder="Ex: Hello from..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-sky-500">
-                                <button onclick="verifyMission1()" class="px-4 py-2 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white text-xs font-extrabold transition shrink-0">
-                                    Verifică (+100 XP)
-                                </button>
-                            </div>
-                            <p id="m1-feedback" class="text-xs font-semibold hidden"></p>
-                            <div class="teacher-hint p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">
-                                <strong>👨‍🏫 Soluție Profesor:</strong> Mesajul exact este <code>Hello from Docker!</code> (acceptă și <code>hello from docker</code>).
-                            </div>
+                        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                            <input id="m1-input" type="text" placeholder="Scrie prima propoziție afișată (Ex: Hello from...)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-mono focus:outline-none focus:border-sky-500">
+                            <button onclick="verifyMission1()" class="px-4 py-2 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white text-xs font-extrabold transition shrink-0">
+                                Verifică (+100 XP)
+                            </button>
+                        </div>
+                        <p id="m1-feedback" class="text-xs font-semibold hidden"></p>
+                        <div class="teacher-hint p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">
+                            <strong>👨‍🏫 Soluție Profesor:</strong> Răspunsul este <code>Hello from Docker!</code>. Flag-ul <code>--rm</code> șterge automat containerul de test după ce afișează mesajul ca să rămână curat.
                         </div>
                     </div>
 
                     <!-- Demo Time Banner -->
-                    <div id="demo-1" class="demo-pulse p-3.5 rounded-xl bg-white border-2 border-amber-400 flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                    <div class="lg:col-span-5 demo-pulse p-4 rounded-xl bg-white border-2 border-amber-400 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
                             <i data-lucide="mic" class="w-5 h-5"></i>
                         </div>
-                        <div class="text-xs">
-                            <span class="font-extrabold text-amber-800 uppercase block">🎤 DEMO TIME (30 secunde)</span>
-                            <span class="text-slate-700">Dă Share Screen scurt și arată-i profesorului containerul <strong>hello-world</strong> apărut în Docker Desktop!</span>
+                        <div class="text-xs space-y-1">
+                            <span class="font-extrabold text-amber-800 uppercase block">🎤 DEMO TIME #1 (30 secunde)</span>
+                            <span class="text-slate-700 block leading-relaxed">Dă Share Screen scurt la fereastra VS Code și arată-i profesorului: 1) folderele <code>web</code> și <code>worker</code> create și 2) mesajul <strong>Hello from Docker!</strong> în Terminalul Integrat!</span>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CAPITOLUL 1: ARHITECTURA PROIECTULUI (EXPLORER INTERACTIV) -->
+        <!-- ========================================================= -->
+        <section id="sec-structure" class="scroll-mt-28 space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center text-lg">1</span>
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 1: Cum este organizat proiectul nostru?</h2>
+                    <p class="text-sm text-slate-500">Dă click pe fiecare fișier din arborele proiectului ca să înțelegi rolul lui înainte să scriem cod!</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Left: Interactive Folder Tree -->
+                <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm font-mono text-xs space-y-1">
+                    <div class="pb-2 mb-2 border-b border-slate-100 flex items-center justify-between font-sans">
+                        <span class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Structura Folderului (Click pe fișiere 👇)</span>
+                    </div>
+
+                    <div class="p-2 rounded-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="folder-open" class="w-4 h-4 text-amber-500"></i> proiect-docker/
+                    </div>
+
+                    <div onclick="selectTreeFile('compose')" data-tfile="compose" class="tree-item active ml-4 p-2 rounded-lg flex items-center justify-between">
+                        <span class="flex items-center gap-2 font-bold"><i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i> docker-compose.yml</span>
+                        <span class="text-[10px] font-sans opacity-80">Dirijorul</span>
+                    </div>
+
+                    <!-- web/ folder -->
+                    <div class="ml-4 p-1.5 font-bold text-sky-800 flex items-center gap-2 pt-2">
+                        <i data-lucide="folder" class="w-4 h-4 text-sky-500"></i> web/ <span class="text-[10px] font-sans font-normal text-slate-500">(Serviciul 1: Site-ul)</span>
+                    </div>
+                    <div onclick="selectTreeFile('web_app')" data-tfile="web_app" class="tree-item ml-8 p-2 rounded-lg flex items-center justify-between">
+                        <span class="flex items-center gap-2"><i data-lucide="file-code" class="w-4 h-4 text-sky-600"></i> app.py</span>
+                        <span class="text-[10px] font-sans opacity-80">Server Python</span>
+                    </div>
+                    <div onclick="selectTreeFile('web_req')" data-tfile="web_req" class="tree-item ml-8 p-2 rounded-lg flex items-center justify-between">
+                        <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-slate-500"></i> requirements.txt</span>
+                        <span class="text-[10px] font-sans opacity-80">Librării Web</span>
+                    </div>
+                    <div onclick="selectTreeFile('web_df')" data-tfile="web_df" class="tree-item ml-8 p-2 rounded-lg flex items-center justify-between">
+                        <span class="flex items-center gap-2"><i data-lucide="container" class="w-4 h-4 text-[#0284c7]"></i> Dockerfile</span>
+                        <span class="text-[10px] font-sans opacity-80">Rețeta Web</span>
+                    </div>
+
+                    <!-- worker/ folder -->
+                    <div class="ml-4 p-1.5 font-bold text-purple-800 flex items-center gap-2 pt-2">
+                        <i data-lucide="folder" class="w-4 h-4 text-purple-500"></i> worker/ <span class="text-[10px] font-sans font-normal text-slate-500">(Serviciul 2: Robotul)</span>
+                    </div>
+                    <div onclick="selectTreeFile('worker_py')" data-tfile="worker_py" class="tree-item ml-8 p-2 rounded-lg flex items-center justify-between">
+                        <span class="flex items-center gap-2"><i data-lucide="file-code" class="w-4 h-4 text-purple-600"></i> worker.py</span>
+                        <span class="text-[10px] font-sans opacity-80">Script Fundal</span>
+                    </div>
+                    <div onclick="selectTreeFile('worker_req')" data-tfile="worker_req" class="tree-item ml-8 p-2 rounded-lg flex items-center justify-between">
+                        <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-slate-500"></i> requirements.txt</span>
+                        <span class="text-[10px] font-sans opacity-80">Librării Worker</span>
+                    </div>
+                    <div onclick="selectTreeFile('worker_df')" data-tfile="worker_df" class="tree-item ml-8 p-2 rounded-lg flex items-center justify-between">
+                        <span class="flex items-center gap-2"><i data-lucide="container" class="w-4 h-4 text-purple-600"></i> Dockerfile</span>
+                        <span class="text-[10px] font-sans opacity-80">Rețeta Worker</span>
+                    </div>
+
+                    <!-- redis virtual node -->
+                    <div onclick="selectTreeFile('redis_svc')" data-tfile="redis_svc" class="tree-item ml-4 mt-2 p-2 rounded-lg border border-dashed border-rose-300 flex items-center justify-between">
+                        <span class="flex items-center gap-2 text-rose-700 font-bold"><i data-lucide="database" class="w-4 h-4 text-rose-600"></i> redis (Serviciul 3 - Cloud)</span>
+                        <span class="text-[10px] font-sans opacity-80">Fără folder local!</span>
+                    </div>
+                </div>
+
+                <!-- Right: Detailed File Role Explanation -->
+                <div class="lg:col-span-7 bg-white border-2 border-sky-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span id="tree-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800">Fișier Principal</span>
+                            <span id="tree-emoji" class="text-3xl">🎼</span>
+                        </div>
+                        <h3 id="tree-title" class="text-xl font-extrabold text-slate-900 font-mono">docker-compose.yml</h3>
+                        <p id="tree-desc" class="text-sm text-slate-700 leading-relaxed">
+                            Este <strong>dirijorul orchestrei</strong>! Stă în folderul principal (<code>proiect-docker/</code>) și leagă toate cele 3 servicii împreună: îi spune lui Docker să construiască containerul <code>web</code> din folderul <code>./web</code>, containerul <code>worker</code> din folderul <code>./worker</code> și să descarce baza de date <code>redis</code>.
+                        </p>
+                    </div>
+
+                    <div id="tree-flow" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5">
+                        <strong class="text-slate-900 block">🔗 Cum comunică între ele?</strong>
+                        <span>Browser (<code>localhost:5000</code>) ➔ <strong>web</strong> ➔ salvează vizita &amp; pune o misiune în <strong>redis</strong> ➔ <strong>worker</strong> preia misiunea și o execută!</span>
                     </div>
                 </div>
             </div>
@@ -334,8 +489,8 @@
                 <div class="flex items-center gap-3">
                     <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 font-extrabold flex items-center justify-center text-lg">2</span>
                     <div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 2: Anatomia unui <code class="text-[#0284c7]">Dockerfile</code></h2>
-                        <p class="text-sm text-slate-500">Dă click pe fiecare linie ca să construiești straturile imaginii, apoi repară bug-ul de viteză!</p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 2: Cum arată un <code class="text-[#0284c7]">Dockerfile</code>?</h2>
+                        <p class="text-sm text-slate-500">Atât <code>web/Dockerfile</code> cât și <code>worker/Dockerfile</code> folosesc aceste instrucțiuni pe straturi!</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -358,7 +513,7 @@
                             <span class="w-3 h-3 rounded-full bg-rose-400"></span>
                             <span class="w-3 h-3 rounded-full bg-amber-400"></span>
                             <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                            <span class="ml-2 font-mono text-xs font-bold text-slate-700">Dockerfile (Click pe fiecare linie 👇)</span>
+                            <span class="ml-2 font-mono text-xs font-bold text-slate-700">web/Dockerfile (Click pe fiecare linie 👇)</span>
                         </div>
                     </div>
 
@@ -449,13 +604,11 @@
                 </div>
 
                 <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    Un programator începător a pus <code class="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-bold text-rose-700">COPY . .</code> <strong>înainte</strong> de <code class="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-bold">RUN pip install</code>. Din cauza asta, de fiecare dată când schimbă o virgulă în <code>app.py</code>, Docker reinstalează toate librăriile de la zero! <strong>Folosește săgețile ↑ / ↓</strong> ca să muți liniile în ordinea optimă, apoi apasă <strong>Testează Build</strong>:
+                    Un programator a pus <code class="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-bold text-rose-700">COPY . .</code> <strong>înainte</strong> de <code class="bg-white px-1.5 py-0.5 rounded border border-slate-300 font-bold">RUN pip install</code>. Din cauza asta, ori de câte ori schimbă o literă în <code>app.py</code>, Docker reinstalează toate librăriile! <strong>Folosește săgețile ▲ / ▼</strong> ca să pui liniile în ordinea optimă:
                 </p>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-3.5 font-mono text-xs space-y-2" id="puzzle-lines-container">
-                        <!-- Rendered by JS -->
-                    </div>
+                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-3.5 font-mono text-xs space-y-2" id="puzzle-lines-container"></div>
 
                     <div class="lg:col-span-5 space-y-3">
                         <button onclick="testDockerfilePuzzle()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
@@ -463,10 +616,10 @@
                             Testează Build-ul (`docker build .`)
                         </button>
                         <div id="m2-feedback" class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed">
-                            💡 <strong>Indiciu:</strong> Copiază mai întâi <code>requirements.txt</code>, instalează librăriile (<code>RUN pip install...</code>), și abia <strong>DUPĂ</strong> aceea copiază restul codului (<code>COPY . .</code>)!
+                            💡 <strong>Indiciu:</strong> Copiază mai întâi <code>requirements.txt</code>, instalează librăriile (<code>RUN pip install...</code>), și abia <strong>DUPĂ</strong> aceea copiază codul (<code>COPY . .</code>)!
                         </div>
                         <div class="teacher-hint p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">
-                            <strong>👨‍🏫 Soluție Profesor:</strong> Ordinea corectă este: 1) <code>COPY requirements.txt .</code> -> 2) <code>RUN pip install...</code> -> 3) <code>COPY . .</code> -> 4) <code>CMD ["python", "app.py"]</code>.
+                            <strong>👨‍🏫 Soluție Profesor:</strong> 1) <code>COPY requirements.txt .</code> -> 2) <code>RUN pip install...</code> -> 3) <code>COPY . .</code> -> 4) <code>CMD ["python", "app.py"]</code>.
                         </div>
                     </div>
                 </div>
@@ -474,15 +627,15 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- CAPITOLUL 3: ARHITECTURA & DOCKER-COMPOSE + SABOTAJ       -->
+        <!-- CAPITOLUL 3: SIMULATOR LIVE CU 3 SERVICII & COMPOSE       -->
         <!-- ========================================================= -->
         <section id="sec-compose" class="scroll-mt-28 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center text-lg">3</span>
                     <div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 3: <code class="text-indigo-600">docker-compose.yml</code> & Simulator Live</h2>
-                        <p class="text-sm text-slate-500">Cum colaborează două servicii (<code>web</code> + <code>redis</code>) și ce se întâmplă când unul cade!</p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 3: Activarea Serviciilor pe Rând & Simulatorul Live</h2>
+                        <p class="text-sm text-slate-500">Pornește <code>redis</code>, <code>worker</code> și <code>web</code> unul câte unul, trimite cereri și testează ce se întâmplă la sabotaj!</p>
                     </div>
                 </div>
                 <span id="badge-m3" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
@@ -490,59 +643,53 @@
                 </span>
             </div>
 
-            <!-- Interactive Simulator + Code Explorer -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Left: docker-compose.yml line-by-line explorer -->
+                <!-- Left: docker-compose.yml explorer -->
                 <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
                     <div class="bg-slate-100 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <i data-lucide="file-cog" class="w-4 h-4 text-indigo-600"></i>
-                            <span class="font-mono text-xs font-bold text-slate-800">docker-compose.yml</span>
+                            <span class="font-mono text-xs font-bold text-slate-800">docker-compose.yml (3 Servicii)</span>
                         </div>
-                        <span class="text-xs text-slate-500">Click pe secțiuni</span>
+                        <span class="text-xs text-slate-500">Click pe blocuri</span>
                     </div>
 
-                    <div class="p-3.5 font-mono text-xs sm:text-sm space-y-1.5 bg-slate-50/50 flex-1" id="compose-lines">
-                        <div onclick="selectComposeLine(0)" data-cidx="0" class="code-line active p-2.5 rounded-lg bg-white border border-slate-200/80">
+                    <div class="p-3 font-mono text-xs space-y-1.5 bg-slate-50/50 flex-1" id="compose-lines">
+                        <div onclick="selectComposeLine(0)" data-cidx="0" class="code-line active p-2 rounded-lg bg-white border border-slate-200/80">
                             <strong class="text-indigo-600">services:</strong>
                         </div>
-                        <div onclick="selectComposeLine(1)" data-cidx="1" class="code-line p-2.5 rounded-lg bg-white border border-slate-200/80 pl-5">
-                            <div><strong class="text-sky-600">web:</strong> <span class="text-slate-400 text-xs"># Serviciul 1 (Python)</span></div>
-                            <div class="pl-4 text-slate-700"><span class="text-purple-600 font-semibold">build:</span> .</div>
+                        <div onclick="selectComposeLine(1)" data-cidx="1" class="code-line p-2 rounded-lg bg-white border border-slate-200/80 pl-4">
+                            <div><strong class="text-rose-600">redis:</strong> <span class="text-slate-400"># 1. Baza de date</span></div>
+                            <div class="pl-3 text-slate-700"><span class="text-purple-600 font-semibold">image:</span> "redis:alpine"</div>
                         </div>
-                        <div onclick="selectComposeLine(2)" data-cidx="2" class="code-line p-2.5 rounded-lg bg-white border border-slate-200/80 pl-9">
-                            <div class="text-slate-700"><span class="text-purple-600 font-semibold">ports:</span></div>
-                            <div class="pl-4 text-slate-700">- "5000:5000"</div>
+                        <div onclick="selectComposeLine(2)" data-cidx="2" class="code-line p-2 rounded-lg bg-white border border-slate-200/80 pl-4">
+                            <div><strong class="text-sky-600">web:</strong> <span class="text-slate-400"># 2. Site-ul Python</span></div>
+                            <div class="pl-3 text-slate-700"><span class="text-purple-600 font-semibold">build:</span> ./web</div>
+                            <div class="pl-3 text-slate-700"><span class="text-purple-600 font-semibold">ports:</span> ["5000:5000"]</div>
+                            <div class="pl-3 text-slate-700"><span class="text-purple-600 font-semibold">depends_on:</span> [redis]</div>
                         </div>
-                        <div onclick="selectComposeLine(3)" data-cidx="3" class="code-line p-2.5 rounded-lg bg-white border border-slate-200/80 pl-9">
-                            <div class="text-slate-700"><span class="text-purple-600 font-semibold">volumes:</span></div>
-                            <div class="pl-4 text-slate-700">- .:/app</div>
-                        </div>
-                        <div onclick="selectComposeLine(4)" data-cidx="4" class="code-line p-2.5 rounded-lg bg-white border border-slate-200/80 pl-9">
-                            <div class="text-slate-700"><span class="text-purple-600 font-semibold">depends_on:</span></div>
-                            <div class="pl-4 text-slate-700">- redis</div>
-                        </div>
-                        <div onclick="selectComposeLine(5)" data-cidx="5" class="code-line p-2.5 rounded-lg bg-white border border-slate-200/80 pl-5">
-                            <div><strong class="text-rose-600">redis:</strong> <span class="text-slate-400 text-xs"># Serviciul 2 (DB)</span></div>
-                            <div class="pl-4 text-slate-700"><span class="text-purple-600 font-semibold">image:</span> "redis:alpine"</div>
+                        <div onclick="selectComposeLine(3)" data-cidx="3" class="code-line p-2 rounded-lg bg-white border border-slate-200/80 pl-4">
+                            <div><strong class="text-purple-700">worker:</strong> <span class="text-slate-400"># 3. Robotul din fundal</span></div>
+                            <div class="pl-3 text-slate-700"><span class="text-purple-600 font-semibold">build:</span> ./worker</div>
+                            <div class="pl-3 text-slate-700"><span class="text-purple-600 font-semibold">depends_on:</span> [redis]</div>
                         </div>
                     </div>
 
                     <div class="p-4 bg-indigo-50/70 border-t border-indigo-100">
-                        <div class="text-xs font-bold text-indigo-800 uppercase tracking-wide mb-1" id="dc-title">services: — Lista membrilor echipei</div>
+                        <div class="text-xs font-bold text-indigo-800 uppercase tracking-wide mb-1" id="dc-title">services: — Lista celor 3 containere</div>
                         <p class="text-xs text-slate-700 leading-relaxed" id="dc-desc">
-                            Aici definim toate containerele care fac parte din aplicația noastră. Fiecare serviciu va deveni un container separat, dar conectat într-o rețea privată comună.
+                            Aici definim toate cele 3 containere ale aplicației: <code>redis</code>, <code>web</code> și <code>worker</code>. Docker Compose le pune automat în aceeași rețea privată ca să își poată vorbi pe nume!
                         </p>
                     </div>
                 </div>
 
-                <!-- Right: LIVE INTERACTIVE ARCHITECTURE SIMULATOR -->
+                <!-- Right: LIVE 3-SERVICE INTERACTIVE SIMULATOR -->
                 <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Simulator Live de Arhitectură</span>
-                                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Controlează Containerele & Trimite Cereri</h3>
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Simulator Interactiv • Activare pe Rând</span>
+                                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Pornește Serviciile & Trimite Misiuni</h3>
                             </div>
                             <span id="network-status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
                                 <span class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -550,95 +697,91 @@
                             </span>
                         </div>
 
-                        <!-- Control Buttons -->
-                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 my-3.5">
-                            <button onclick="simComposeUpAll()" class="p-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition flex flex-col items-center text-center gap-0.5">
-                                <i data-lucide="play" class="w-3.5 h-3.5"></i>
-                                <span>compose up</span>
-                                <span class="text-[10px] font-normal text-emerald-100">Pornește tot</span>
+                        <!-- Step-by-Step Service Activation Buttons -->
+                        <div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5 my-3">
+                            <button onclick="simStartSingle('redis')" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-[11px] font-bold transition flex flex-col items-center text-center gap-0.5">
+                                <span class="font-mono">1. up redis</span>
+                                <span class="text-[9px] font-normal text-rose-600">Pornește DB</span>
                             </button>
 
-                            <button onclick="simStartSingle('redis')" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-xs font-bold transition flex flex-col items-center text-center gap-0.5">
-                                <i data-lucide="database" class="w-3.5 h-3.5 text-rose-600"></i>
-                                <span>up redis</span>
-                                <span class="text-[10px] font-normal text-rose-600">Pornește DB</span>
+                            <button onclick="simStartSingle('worker')" class="p-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 text-[11px] font-bold transition flex flex-col items-center text-center gap-0.5">
+                                <span class="font-mono">2. up worker</span>
+                                <span class="text-[9px] font-normal text-purple-600">Pornește Robot</span>
                             </button>
 
-                            <button onclick="simStopSingle('redis')" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold transition flex flex-col items-center text-center gap-0.5">
-                                <i data-lucide="zap-off" class="w-3.5 h-3.5 text-amber-600"></i>
-                                <span>stop redis</span>
-                                <span class="text-[10px] font-normal text-amber-700">Oprește DB!</span>
+                            <button onclick="simStartSingle('web')" class="p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-[11px] font-bold transition flex flex-col items-center text-center gap-0.5">
+                                <span class="font-mono">3. up web</span>
+                                <span class="text-[9px] font-normal text-sky-600">Pornește Site</span>
                             </button>
 
-                            <button onclick="simStartSingle('web')" class="p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold transition flex flex-col items-center text-center gap-0.5">
-                                <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-600"></i>
-                                <span>up web</span>
-                                <span class="text-[10px] font-normal text-sky-600">+depends_on</span>
+                            <button onclick="simComposeUpAll()" class="p-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-xs transition flex flex-col items-center text-center gap-0.5">
+                                <span class="font-mono">up --build</span>
+                                <span class="text-[9px] font-normal text-emerald-100">Toate 3 odată</span>
                             </button>
 
-                            <button onclick="simComposeDown()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold transition flex flex-col items-center text-center gap-0.5 col-span-2 sm:col-span-1">
-                                <i data-lucide="square" class="w-3.5 h-3.5 text-slate-600"></i>
-                                <span>down</span>
-                                <span class="text-[10px] font-normal text-slate-500">Oprește tot</span>
+                            <button onclick="simStopSingle('redis')" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold transition flex flex-col items-center text-center gap-0.5">
+                                <span class="font-mono">stop redis</span>
+                                <span class="text-[9px] font-normal text-amber-700">Sabotează DB!</span>
+                            </button>
+
+                            <button onclick="simComposeDown()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-[11px] font-bold transition flex flex-col items-center text-center gap-0.5">
+                                <span class="font-mono">down</span>
+                                <span class="text-[9px] font-normal text-slate-500">Oprește tot</span>
                             </button>
                         </div>
 
-                        <!-- Visual Diagram Area -->
-                        <div class="relative bg-slate-50 border border-slate-200 rounded-2xl p-4 overflow-hidden">
-                            <div class="text-[10px] font-mono text-slate-400 mb-2.5 flex justify-between">
-                                <span>WINDOWS HOST</span>
-                                <span>DOCKER NETWORK: proiect_default</span>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center relative">
-                                <!-- Node 1: User Browser -->
-                                <div class="bg-white border-2 border-slate-200 rounded-xl p-3 text-center shadow-2xs">
-                                    <div class="w-9 h-9 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-700 mb-1.5">
-                                        <i data-lucide="laptop" class="w-4 h-4"></i>
+                        <!-- 3-Service Visual Architecture Diagram -->
+                        <div class="relative bg-slate-50 border border-slate-200 rounded-2xl p-3.5 overflow-hidden">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-stretch">
+                                <!-- Node 1: Web Service -->
+                                <div id="box-web" class="bg-white border-2 border-slate-200 rounded-xl p-2.5 text-center shadow-2xs flex flex-col justify-between transition-all">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">5000:5000</span>
+                                            <span id="status-web" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">OPRIT</span>
+                                        </div>
+                                        <div class="font-bold text-xs text-slate-900">1. <span class="font-mono text-sky-600">web</span> (Flask)</div>
+                                        <div class="text-[10px] text-slate-500">Primește click-uri</div>
                                     </div>
-                                    <div class="font-bold text-xs text-slate-900">Browser-ul Tău</div>
-                                    <div class="font-mono text-[11px] text-sky-600">localhost:5000</div>
-                                    <button onclick="simulateHttpRequest()" class="mt-2 w-full py-1.5 px-2 rounded-lg bg-[#0284c7] hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1">
+                                    <button onclick="simulateHttpRequest()" class="mt-2 w-full py-1.5 px-2 rounded-lg bg-[#0284c7] hover:bg-sky-700 text-white text-[11px] font-bold shadow-xs transition flex items-center justify-center gap-1">
                                         <i data-lucide="send" class="w-3 h-3"></i>
-                                        Trimite Request
+                                        Vizitează Site-ul
                                     </button>
                                 </div>
 
-                                <!-- Node 2: Web Service -->
-                                <div id="box-web" class="bg-white border-2 border-slate-200 rounded-xl p-3 text-center shadow-2xs transition-all">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">5000:5000</span>
-                                        <span id="status-web" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">OPRIT</span>
+                                <!-- Node 2: Redis Service -->
+                                <div id="box-redis" class="bg-white border-2 border-slate-200 rounded-xl p-2.5 text-center shadow-2xs flex flex-col justify-between transition-all">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">:6379</span>
+                                            <span id="status-redis" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">OPRIT</span>
+                                        </div>
+                                        <div class="font-bold text-xs text-slate-900">2. <span class="font-mono text-rose-600">redis</span> (DB)</div>
+                                        <div class="text-[10px] text-slate-500">Scor &amp; Coadă Misiuni</div>
                                     </div>
-                                    <div class="w-9 h-9 mx-auto rounded-full bg-sky-50 flex items-center justify-center text-sky-600 mb-1">
-                                        <i data-lucide="code-2" class="w-4 h-4"></i>
-                                    </div>
-                                    <div class="font-bold text-xs text-slate-900">Serviciu: <span class="font-mono text-sky-600">web</span></div>
-                                    <div class="text-[10px] text-slate-500">Python Flask</div>
-                                    <div class="mt-1.5 text-[11px] bg-slate-50 rounded p-1 border border-slate-100 text-slate-600">
-                                        Răspuns: <strong id="web-response-preview">—</strong>
+                                    <div class="mt-2 text-[10px] bg-rose-50/70 rounded p-1 border border-rose-100 text-rose-900">
+                                        Vizite: <strong id="redis-counter" class="font-mono">0</strong> | Coadă: <strong id="redis-queue" class="font-mono">0</strong>
                                     </div>
                                 </div>
 
-                                <!-- Node 3: Redis Service -->
-                                <div id="box-redis" class="bg-white border-2 border-slate-200 rounded-xl p-3 text-center shadow-2xs transition-all">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">port 6379</span>
-                                        <span id="status-redis" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">OPRIT</span>
+                                <!-- Node 3: Worker Service -->
+                                <div id="box-worker" class="bg-white border-2 border-slate-200 rounded-xl p-2.5 text-center shadow-2xs flex flex-col justify-between transition-all">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">fundal</span>
+                                            <span id="status-worker" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">OPRIT</span>
+                                        </div>
+                                        <div class="font-bold text-xs text-slate-900">3. <span class="font-mono text-purple-700">worker</span> (Bot)</div>
+                                        <div class="text-[10px] text-slate-500">Procesează coada</div>
                                     </div>
-                                    <div class="w-9 h-9 mx-auto rounded-full bg-rose-50 flex items-center justify-center text-rose-600 mb-1">
-                                        <i data-lucide="database" class="w-4 h-4"></i>
-                                    </div>
-                                    <div class="font-bold text-xs text-slate-900">Serviciu: <span class="font-mono text-rose-600">redis</span></div>
-                                    <div class="text-[10px] text-slate-500">Memorie Vizite (DB)</div>
-                                    <div class="mt-1.5 text-[11px] bg-rose-50/60 rounded p-1 border border-rose-100 text-rose-900">
-                                        Contor: <strong id="redis-counter" class="font-mono text-xs">0</strong>
+                                    <div class="mt-2 text-[10px] bg-purple-50/70 rounded p-1 border border-purple-100 text-purple-900">
+                                        Misiuni rezolvate: <strong id="worker-done" class="font-mono">0</strong>
                                     </div>
                                 </div>
                             </div>
 
                             <div id="packet-banner" class="mt-3 py-2 px-3 rounded-lg bg-slate-200/70 text-slate-600 text-xs font-medium text-center transition-all">
-                                Apasă pe <strong>compose up</strong> pentru a trezi containerele!
+                                Pornește serviciile pe rând: <strong>1. up redis</strong> ➔ <strong>2. up worker</strong> ➔ <strong>3. up web</strong>!
                             </div>
                         </div>
                     </div>
@@ -648,11 +791,11 @@
                         <div class="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-800">
                             <span class="text-slate-400 flex items-center gap-1.5 text-[11px]">
                                 <i data-lucide="terminal" class="w-3.5 h-3.5 text-emerald-400"></i>
-                                Terminal Docker Logs
+                                Terminal Docker Logs (Live)
                             </span>
                             <button onclick="clearSimLogs()" class="text-[10px] text-slate-400 hover:text-white">Curăță</button>
                         </div>
-                        <div id="sim-terminal" class="h-24 overflow-y-auto terminal-scroll space-y-1 text-[11px] leading-relaxed">
+                        <div id="sim-terminal" class="h-28 overflow-y-auto terminal-scroll space-y-1 text-[11px] leading-relaxed">
                             <div class="text-slate-400">$ Aștept comanda ta...</div>
                         </div>
                     </div>
@@ -663,25 +806,25 @@
             <div class="bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-6 shadow-sm space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold uppercase">
-                        <i data-lucide="flame" class="w-3.5 h-3.5"></i> Misiunea 3: Sabotaj în Simulator!
+                        <i data-lucide="flame" class="w-3.5 h-3.5"></i> Misiunea 3: Sabotaj în Simulator! (+100 XP)
                     </span>
-                    <span class="text-xs font-bold text-amber-900">Testează ce se întâmplă când cade baza de date!</span>
+                    <span class="text-xs font-bold text-amber-900">Testează ce se întâmplă când oprești baza de date!</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                     <div id="sab-step-1" class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-start gap-2.5">
                         <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0" id="sab-icon-1">1</span>
                         <div>
-                            <strong class="text-slate-900 block">Pornește tot cu <code>compose up</code></strong>
-                            <span class="text-slate-500">Trezește ambele containere în simulatorul de mai sus.</span>
+                            <strong class="text-slate-900 block">Pornește toate cele 3 servicii</strong>
+                            <span class="text-slate-500">Apasă pe rând <code>up redis</code>, <code>up worker</code>, <code>up web</code> și dă o vizită pe site.</span>
                         </div>
                     </div>
 
                     <div id="sab-step-2" class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-start gap-2.5">
                         <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0" id="sab-icon-2">2</span>
                         <div>
-                            <strong class="text-slate-900 block">Apasă <code>stop redis</code> + <code>Trimite Request</code></strong>
-                            <span class="text-slate-500">Sabotează baza de date și provoacă o eroare în Python!</span>
+                            <strong class="text-slate-900 block">Apasă <code>stop redis</code> + <code>Vizitează Site-ul</code></strong>
+                            <span class="text-slate-500">Sabotează baza de date și provoacă o eroare în <code>web</code> și <code>worker</code>!</span>
                         </div>
                     </div>
 
@@ -689,131 +832,112 @@
                         <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-extrabold flex items-center justify-center shrink-0" id="sab-icon-3">3</span>
                         <div>
                             <strong class="text-slate-900 block">Diagnostic & Reparare</strong>
-                            <span class="text-slate-500">Răspunde la întrebarea de mai jos și repornește <code>redis</code>!</span>
+                            <span class="text-slate-500">Răspunde la întrebarea de mai jos, apoi apasă <code>1. up redis</code> ca să repari tot!</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Diagnostic Question -->
                 <div class="bg-white border border-amber-200 rounded-xl p-4 space-y-2.5">
                     <p class="text-xs sm:text-sm font-bold text-slate-900">
-                        🧠 De ce a crăpat Python-ul (<code>ConnectionError: redis:6379</code>) când ai oprit doar containerul <code>redis</code>?
+                        🧠 De ce atât <code>web</code> cât și <code>worker</code> au afișat <code>ConnectionError: redis:6379</code> când ai oprit doar <code>redis</code>?
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <button onclick="answerSabotageQuiz(0, this)" class="sab-opt p-2.5 rounded-xl border border-slate-200 hover:border-sky-400 text-left text-xs font-medium text-slate-700 transition">
-                            A) Pentru că s-a stins monitorul calculatorului.
+                            A) Pentru că s-a deconectat mouse-ul de la laptop.
                         </button>
                         <button onclick="answerSabotageQuiz(1, this)" class="sab-opt p-2.5 rounded-xl border border-slate-200 hover:border-sky-400 text-left text-xs font-medium text-slate-700 transition">
-                            B) Deoarece sunt 2 containere separate: <code>web</code> a încercat să se conecteze la <code>redis:6379</code>, dar acesta era oprit.
+                            B) Pentru că <code>redis</code> este „creierul comun” (baza de date) prin care comunică atât <code>web</code> cât și <code>worker</code>.
                         </button>
                         <button onclick="answerSabotageQuiz(2, this)" class="sab-opt p-2.5 rounded-xl border border-slate-200 hover:border-sky-400 text-left text-xs font-medium text-slate-700 transition">
-                            C) Pentru că Python nu știe să numere peste 1.
+                            C) Pentru că Python nu poate rula pe Windows.
                         </button>
                     </div>
                     <p id="m3-feedback" class="text-xs font-semibold hidden"></p>
                     <div class="teacher-hint p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">
-                        <strong>👨‍🏫 Soluție Profesor:</strong> Răspunsul corect este <strong>B</strong>. Arată clar de ce avem arhitectură multi-container și ce înseamnă comunicarea pe rețea între servicii.
+                        <strong>👨‍🏫 Soluție Profesor:</strong> Răspunsul corect este <strong>B</strong>. Subliniază cum containerul <code>redis</code> decuplează cele două servicii Python.
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- CAPITOLUL 4: LABORATOR PRACTIC ÎN VS CODE (COPY & BREAK)  -->
+        <!-- CAPITOLUL 4: LABORATORUL PRACTIC ÎN VS CODE (7 FIȘIERE)   -->
         <!-- ========================================================= -->
-        <section id="sec-lab" class="scroll-mt-28 space-y-6">
+        <section id="sec-lab" class="scroll-mt-28 space-y-8">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center text-lg">4</span>
                     <div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 4: Laboratorul Real în VS Code</h2>
-                        <p class="text-sm text-slate-500">Creează folderul <code class="bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">proiect-docker</code>, copiază cele 4 fișiere, personalizează și rezolvă provocarea!</p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 4: Laboratorul Real în VS Code (7 Fișiere)</h2>
+                        <p class="text-sm text-slate-500">Creează cele 7 fișiere în <code>proiect-docker/</code>, apoi activează serviciile <strong>pe rând</strong> în Terminalul Integrat!</p>
                     </div>
                 </div>
-                <span id="badge-m4" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
-                    🎯 Misiunea 4: +100 XP
-                </span>
+                <div class="flex items-center gap-2">
+                    <span id="badge-m4" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
+                        🎯 Misiunea 4: +100 XP
+                    </span>
+                    <span id="badge-m5" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
+                        🎯 Misiunea 5: +100 XP
+                    </span>
+                </div>
             </div>
 
-            <!-- Folder Tree + 4 Copy-Paste File Cards -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Left: Folder Structure & Commands -->
-                <div class="lg:col-span-4 space-y-4">
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-                        <h3 class="font-bold text-slate-900 text-xs uppercase tracking-wider mb-2.5 flex items-center gap-2">
-                            <i data-lucide="folder-tree" class="w-4 h-4 text-amber-500"></i>
-                            1. Creează aceste 4 fișiere
-                        </h3>
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 font-mono text-xs space-y-1.5 text-slate-700">
-                            <div class="font-bold text-slate-900 flex items-center gap-1.5">
-                                <i data-lucide="folder-open" class="w-4 h-4 text-amber-500"></i> proiect-docker/
-                            </div>
-                            <div class="pl-5 flex items-center gap-2">
-                                <i data-lucide="file-code" class="w-3.5 h-3.5 text-sky-600"></i> app.py
-                            </div>
-                            <div class="pl-5 flex items-center gap-2">
-                                <i data-lucide="file-text" class="w-3.5 h-3.5 text-slate-500"></i> requirements.txt
-                            </div>
-                            <div class="pl-5 flex items-center gap-2">
-                                <i data-lucide="container" class="w-3.5 h-3.5 text-[#0284c7]"></i> Dockerfile <span class="text-[10px] text-rose-600 font-sans font-bold">(fără .txt!)</span>
-                            </div>
-                            <div class="pl-5 flex items-center gap-2">
-                                <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-600"></i> docker-compose.yml
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Terminal Commands Card -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5">
-                        <h3 class="font-bold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
-                            <i data-lucide="terminal" class="w-4 h-4 text-emerald-600"></i>
-                            2. Comenzi în Terminalul VS Code
-                        </h3>
-
-                        <div class="p-2.5 rounded-xl bg-slate-900 text-slate-100">
-                            <div class="flex items-center justify-between gap-2">
-                                <code class="text-xs font-mono text-emerald-400">docker-compose up --build</code>
-                                <button onclick="copyText('docker-compose up --build', this)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-sans text-slate-200 transition">Copiază</button>
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Construiește și pornește containerele.</p>
-                        </div>
-
-                        <div class="p-2.5 rounded-xl bg-slate-900 text-slate-100">
-                            <div class="flex items-center justify-between gap-2">
-                                <code class="text-xs font-mono text-rose-400">docker-compose down</code>
-                                <button onclick="copyText('docker-compose down', this)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-sans text-slate-200 transition">Copiază</button>
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-1">Oprește și șterge containerele.</p>
-                        </div>
+            <!-- Personalize Gamer Tag Box -->
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🎮</span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Personalizează-ți Serverul înainte să copiezi codul!</h3>
+                        <p class="text-xs text-slate-600">Scrie numele tău sau Gamer Tag-ul tău și codul din <code>web/app.py</code> se va actualiza automat:</p>
                     </div>
                 </div>
+                <input id="gamer-tag-input" type="text" placeholder="Scrie numele tău aici..." oninput="updateGamerTag(this.value)" class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-sky-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-sky-600">
+            </div>
 
-                <!-- Right: 4 Copy-Paste File Cards -->
-                <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- File 1: app.py -->
+            <!-- GROUP A: Folder web/ (3 files) -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold text-xs">Pasul 4.1 • Folderul <code>web/</code> (3 fișiere)</span>
+                    <span class="text-xs text-slate-500">Creează aceste 3 fișiere în interiorul sub-folderului <code>proiect-docker/web/</code></span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <!-- 1. web/requirements.txt -->
                     <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
                         <div class="bg-slate-100 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
-                            <span class="font-mono text-xs font-bold text-slate-800">1. app.py</span>
-                            <button onclick="copyCodeBlock('code-app-py', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">
-                                <i data-lucide="copy" class="w-3 h-3 text-sky-600"></i> Copiază
-                            </button>
+                            <span class="font-mono text-xs font-bold text-sky-800">web/requirements.txt</span>
+                            <button onclick="copyCodeBlock('code-web-req', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">Copiază</button>
                         </div>
-                        <pre id="code-app-py" class="p-3.5 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">from flask import Flask
+                        <pre id="code-web-req" class="p-3.5 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">flask==3.0.0
+redis==5.0.1</pre>
+                    </div>
+
+                    <!-- 2. web/app.py -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col lg:col-span-1">
+                        <div class="bg-slate-100 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
+                            <span class="font-mono text-xs font-bold text-sky-800">web/app.py</span>
+                            <button onclick="copyCodeBlock('code-web-app', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">Copiază</button>
+                        </div>
+                        <pre id="code-web-app" class="p-3.5 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">from flask import Flask
 import redis
 
 app = Flask(__name__)
-cache = redis.Redis(host='redis', port=6379)
+db = redis.Redis(host='redis', port=6379, decode_responses=True)
 
 @app.route('/')
-def salut():
-    vizite = cache.incr('contor_vizite')
-    # Schimbă numele de mai jos cu Gamer Tag-ul tău!
+def home():
+    vizite = db.incr('contor_vizite')
+    misiune = f"Misiunea #{vizite} de la <span id="code-gamer-tag">Campion</span>"
+    db.rpush('coada_misiuni', misiune)
     return f"""
-    &lt;h1 style="font-family: sans-serif; color: #0284c7;"&gt;
-        Serverul lui [NUMELE TĂU] 🐳
+    &lt;h1 style="font-family:sans-serif;color:#0284c7;"&gt;
+        Serverul lui <span id="code-gamer-tag-2">Campion</span> 🐳
     &lt;/h1&gt;
-    &lt;p style="font-family: sans-serif; font-size: 18px;"&gt;
-        Pagină vizitată de &lt;strong&gt;{vizite}&lt;/strong&gt; ori!
+    &lt;p style="font-family:sans-serif;font-size:18px;"&gt;
+        Vizite totale: &lt;strong&gt;{vizite}&lt;/strong&gt;
+    &lt;/p&gt;
+    &lt;p style="font-family:sans-serif;color:#16a34a;"&gt;
+        ✅ Am trimis în coada Redis: &lt;b&gt;{misiune}&lt;/b&gt;
     &lt;/p&gt;
     """
 
@@ -821,32 +945,13 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)</pre>
                     </div>
 
-                    <!-- File 2: requirements.txt -->
+                    <!-- 3. web/Dockerfile -->
                     <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
                         <div class="bg-slate-100 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
-                            <span class="font-mono text-xs font-bold text-slate-800">2. requirements.txt</span>
-                            <button onclick="copyCodeBlock('code-req-txt', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">
-                                <i data-lucide="copy" class="w-3 h-3 text-sky-600"></i> Copiază
-                            </button>
+                            <span class="font-mono text-xs font-bold text-sky-800">web/Dockerfile</span>
+                            <button onclick="copyCodeBlock('code-web-df', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">Copiază</button>
                         </div>
-                        <div class="p-3.5 bg-slate-50 flex-1 flex flex-col justify-between">
-                            <pre id="code-req-txt" class="text-xs font-mono text-slate-800 leading-relaxed">flask==3.0.0
-redis==5.0.1</pre>
-                            <div class="mt-3 p-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
-                                Lista de librării Python instalate automat în container.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- File 3: Dockerfile -->
-                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
-                        <div class="bg-slate-100 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
-                            <span class="font-mono text-xs font-bold text-slate-800">3. Dockerfile</span>
-                            <button onclick="copyCodeBlock('code-dockerfile', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">
-                                <i data-lucide="copy" class="w-3 h-3 text-sky-600"></i> Copiază
-                            </button>
-                        </div>
-                        <pre id="code-dockerfile" class="p-3.5 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">FROM python:3.11-slim
+                        <pre id="code-web-df" class="p-3.5 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">FROM python:3.11-slim
 WORKDIR /app
 
 COPY requirements.txt .
@@ -856,84 +961,171 @@ COPY . .
 EXPOSE 5000
 CMD ["python", "app.py"]</pre>
                     </div>
+                </div>
+            </div>
 
-                    <!-- File 4: docker-compose.yml -->
+            <!-- GROUP B: Folder worker/ (3 files) -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-purple-100 text-purple-800 font-bold text-xs">Pasul 4.2 • Folderul <code>worker/</code> (3 fișiere)</span>
+                    <span class="text-xs text-slate-500">Creează aceste 3 fișiere în interiorul sub-folderului <code>proiect-docker/worker/</code></span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <!-- 4. worker/requirements.txt -->
                     <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
                         <div class="bg-slate-100 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
-                            <span class="font-mono text-xs font-bold text-slate-800">4. docker-compose.yml</span>
-                            <button onclick="copyCodeBlock('code-compose', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">
-                                <i data-lucide="copy" class="w-3 h-3 text-sky-600"></i> Copiază
-                            </button>
+                            <span class="font-mono text-xs font-bold text-purple-800">worker/requirements.txt</span>
+                            <button onclick="copyCodeBlock('code-worker-req', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">Copiază</button>
                         </div>
-                        <pre id="code-compose" class="p-3.5 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">services:
-  web:
-    build: .
-    ports:
-      - "5000:5000"
-    volumes:
-      - .:/app
-    depends_on:
-      - redis
+                        <pre id="code-worker-req" class="p-3.5 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">redis==5.0.1</pre>
+                    </div>
 
-  redis:
-    image: "redis:alpine"</pre>
+                    <!-- 5. worker/worker.py -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                        <div class="bg-slate-100 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
+                            <span class="font-mono text-xs font-bold text-purple-800">worker/worker.py</span>
+                            <button onclick="copyCodeBlock('code-worker-py', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">Copiază</button>
+                        </div>
+                        <pre id="code-worker-py" class="p-3.5 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">import redis
+import time
+
+db = redis.Redis(host='redis', port=6379, decode_responses=True)
+print("🤖 Robotul Worker a pornit și așteaptă misiuni...", flush=True)
+
+while True:
+    # Așteaptă o misiune nouă din coada Redis
+    rezultat = db.blpop('coada_misiuni', timeout=0)
+    if rezultat:
+        _, misiune = rezultat
+        print(f"⚡ Procesez: {misiune}...", flush=True)
+        time.sleep(1)
+        print(f"✅ GATA! Am rezolvat: {misiune}", flush=True)</pre>
+                    </div>
+
+                    <!-- 6. worker/Dockerfile -->
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                        <div class="bg-slate-100 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
+                            <span class="font-mono text-xs font-bold text-purple-800">worker/Dockerfile</span>
+                            <button onclick="copyCodeBlock('code-worker-df', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">Copiază</button>
+                        </div>
+                        <pre id="code-worker-df" class="p-3.5 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">FROM python:3.11-slim
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+CMD ["python", "-u", "worker.py"]</pre>
                     </div>
                 </div>
             </div>
 
-            <!-- MISIUNEA 4: CAPCANA PORTURILOR & MISTERUL MEMORIEI -->
-            <div class="bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-6 shadow-sm space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- GROUP C: Root docker-compose.yml + Step-by-Step Activation Commands -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- 7. docker-compose.yml -->
+                <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="bg-slate-100 px-3.5 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold text-indigo-800">7. docker-compose.yml (în folderul principal!)</span>
+                        <button onclick="copyCodeBlock('code-root-compose', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 text-xs font-semibold text-slate-700 transition">Copiază</button>
+                    </div>
+                    <pre id="code-root-compose" class="p-4 text-xs font-mono bg-slate-50 text-slate-800 overflow-x-auto flex-1 leading-relaxed">services:
+  redis:
+    image: "redis:alpine"
+
+  web:
+    build: ./web
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+
+  worker:
+    build: ./worker
+    depends_on:
+      - redis</pre>
+                </div>
+
+                <!-- Step-by-step Terminal Activation Playbook -->
+                <div class="lg:col-span-7 bg-slate-900 text-slate-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                            <i data-lucide="terminal" class="w-4 h-4"></i>
+                            Pasul 4.3 • Activează Serviciile PE RÂND în VS Code!
+                        </span>
+                        <span class="text-[11px] text-slate-400">Rulează-le în ordine 👇</span>
+                    </div>
+
+                    <div class="space-y-2 text-xs font-mono">
+                        <div class="p-2.5 rounded-xl bg-slate-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-slate-400 font-sans block text-[11px]">1️⃣ Pornește doar baza de date Redis în fundal (<code>-d</code>):</span>
+                                <code class="text-rose-400 font-bold">docker compose up -d redis</code>
+                            </div>
+                            <button onclick="copyText('docker compose up -d redis', this)" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-sans text-white shrink-0">Copiază</button>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-slate-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-slate-400 font-sans block text-[11px]">2️⃣ Construiește și pornește robotul Worker în fundal:</span>
+                                <code class="text-purple-400 font-bold">docker compose up --build -d worker</code>
+                            </div>
+                            <button onclick="copyText('docker compose up --build -d worker', this)" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-sans text-white shrink-0">Copiază</button>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-slate-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-slate-400 font-sans block text-[11px]">3️⃣ Construiește și pornește site-ul Web:</span>
+                                <code class="text-sky-400 font-bold">docker compose up --build -d web</code>
+                            </div>
+                            <button onclick="copyText('docker compose up --build -d web', this)" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-sans text-white shrink-0">Copiază</button>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-slate-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-slate-400 font-sans block text-[11px]">4️⃣ Vezi toate cele 3 containere active și urmărește log-urile robotului:</span>
+                                <code class="text-emerald-400 font-bold">docker compose ps &amp;&amp; docker compose logs -f worker</code>
+                            </div>
+                            <button onclick="copyText('docker compose ps && docker compose logs -f worker', this)" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-sans text-white shrink-0">Copiază</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MISIUNEA 4 & MISIUNEA 5: REAL HANDS-ON CHALLENGES -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Misiunea 4: Worker Live Proof -->
+                <div class="bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-5 shadow-sm space-y-3">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold uppercase">
-                        <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Misiunea 4: Experimente Reale pe PC-ul Tău
+                        <i data-lucide="bot" class="w-3.5 h-3.5"></i> Misiunea 4: Prinde Robotul la Treabă! (+100 XP)
                     </span>
-                    <span class="text-xs font-bold text-amber-900">După ce pornești aplicația pe <code>localhost:5000</code>, fă aceste 2 teste:</span>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Deschide <strong>http://localhost:5000</strong> în browser și dă Refresh de 3 ori. Apoi uită-te în terminalul VS Code la log-urile lui <code>worker</code> (<code>docker compose logs worker</code>). <strong>Ce emoji afișează robotul când termină o misiune?</strong>
+                    </p>
+                    <div class="flex gap-2">
+                        <button onclick="checkMission4Worker('✅', this)" class="m4-w-opt flex-1 py-2 px-3 rounded-xl bg-white border border-slate-300 hover:border-sky-400 text-xs font-bold">✅ GATA!</button>
+                        <button onclick="checkMission4Worker('🎮', this)" class="m4-w-opt flex-1 py-2 px-3 rounded-xl bg-white border border-slate-300 hover:border-sky-400 text-xs font-bold">🎮 GAME OVER</button>
+                        <button onclick="checkMission4Worker('💤', this)" class="m4-w-opt flex-1 py-2 px-3 rounded-xl bg-white border border-slate-300 hover:border-sky-400 text-xs font-bold">💤 SOMN</button>
+                    </div>
+                    <p id="m4-feedback" class="text-xs font-semibold hidden"></p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                    <!-- Challenge A: Port Trap -->
-                    <div class="bg-white border border-amber-200 rounded-xl p-4 space-y-3">
-                        <span class="text-xs font-extrabold text-sky-700 uppercase">Experimentul A: Capcana Porturilor 🚪</span>
-                        <p class="text-xs text-slate-700 leading-relaxed">
-                            În <code>docker-compose.yml</code>, schimbă <code>"5000:5000"</code> în <code class="bg-amber-100 px-1.5 py-0.5 rounded font-bold">"8080:5000"</code> și rulează din nou <code>docker-compose up</code>. Deodată, <code>localhost:5000</code> nu mai merge! <strong>La ce adresă s-a mutat site-ul tău?</strong>
-                        </p>
-                        <div class="flex gap-2">
-                            <input id="m4-port-input" type="text" placeholder="Ex: localhost:...." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono">
-                            <button onclick="checkMission4Port()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">Verifică</button>
-                        </div>
-                        <p id="m4-port-feedback" class="text-xs font-semibold hidden"></p>
+                <!-- Misiunea 5: Port Trap & Demo Time -->
+                <div class="bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-5 shadow-sm space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold uppercase">
+                        <i data-lucide="door-open" class="w-3.5 h-3.5"></i> Misiunea 5: Capcana Porturilor (+100 XP)
+                    </span>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        În <code>docker-compose.yml</code>, schimbă <code>"5000:5000"</code> în <code>"8080:5000"</code> și rulează <code>docker compose up -d web</code>. Deodată <code>localhost:5000</code> nu mai merge! <strong>La ce adresă s-a mutat site-ul?</strong>
+                    </p>
+                    <div class="flex gap-2">
+                        <input id="m5-port-input" type="text" placeholder="Ex: localhost:...." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono">
+                        <button onclick="checkMission5Port()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">Verifică (+100 XP)</button>
                     </div>
-
-                    <!-- Challenge B: Stateless Memory Mystery -->
-                    <div class="bg-white border border-amber-200 rounded-xl p-4 space-y-3">
-                        <span class="text-xs font-extrabold text-rose-700 uppercase">Experimentul B: Misterul Memoriei Șterse 🧠</span>
-                        <p class="text-xs text-slate-700 leading-relaxed">
-                            Dă Refresh în browser până ajungi la <strong>5+ vizite</strong>. Apoi rulează <code>docker-compose down</code> și din nou <code>docker-compose up</code>. <strong>De ce contorul a revenit la 1?</strong>
-                        </p>
-                        <div class="space-y-1.5">
-                            <button onclick="checkMission4Memory(0, this)" class="m4-mem-opt w-full text-left p-2 rounded-lg border border-slate-200 hover:border-sky-400 text-xs text-slate-700">
-                                1) Comanda <code>down</code> șterge containerul Redis și memoria lui temporară (RAM).
-                            </button>
-                            <button onclick="checkMission4Memory(1, this)" class="m4-mem-opt w-full text-left p-2 rounded-lg border border-slate-200 hover:border-sky-400 text-xs text-slate-700">
-                                2) Browser-ul Chrome are o limită de maxim 5 refresh-uri.
-                            </button>
-                        </div>
-                        <p id="m4-mem-feedback" class="text-xs font-semibold hidden"></p>
-                    </div>
-                </div>
-
-                <div class="teacher-hint p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">
-                    <strong>👨‍🏫 Soluție Profesor:</strong> A) <code>localhost:8080</code> (stânga = portul Windows Host, dreapta = portul containerului). B) Varianta 1 (containerele sunt <em>stateless</em> fără un volum persistent pentru Redis).
-                </div>
-
-                <!-- Demo Time Banner -->
-                <div class="demo-pulse p-3.5 rounded-xl bg-white border-2 border-amber-400 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                        <i data-lucide="mic" class="w-5 h-5"></i>
-                    </div>
-                    <div class="text-xs">
-                        <span class="font-extrabold text-amber-800 uppercase block">🎤 DEMO TIME (1 minut)</span>
-                        <span class="text-slate-700">Dă Share Screen și arată-i profesorului site-ul tău personalizat rulând pe <strong>http://localhost:8080</strong>!</span>
+                    <p id="m5-feedback" class="text-xs font-semibold hidden"></p>
+                    <div class="demo-pulse p-2.5 rounded-xl bg-white border border-amber-400 text-[11px] text-slate-700 flex items-center gap-2">
+                        <span class="font-extrabold text-amber-800 shrink-0">🎤 DEMO TIME #2:</span>
+                        <span>Dă Share Screen și arată site-ul pe <strong>localhost:8080</strong> + log-urile din <strong>worker</strong>!</span>
                     </div>
                 </div>
             </div>
@@ -948,29 +1140,27 @@ CMD ["python", "app.py"]</pre>
                     <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center text-lg">5</span>
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Capitolul 5: Boss Battle — Scenarii de Debugging</h2>
-                        <p class="text-sm text-slate-500">Rezolvă toate cele 5 scenarii reale ca să deblochezi insigna finală (+100 XP)!</p>
+                        <p class="text-sm text-slate-500">Rezolvă toate cele 5 scenarii reale ca să atingi 600 / 600 XP!</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
                     <div class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 font-bold text-xs text-slate-800">
                         Corecte: <span id="quiz-score" class="text-[#0284c7]">0</span> / 5
                     </div>
-                    <span id="badge-m5" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
-                        🎯 Misiunea 5: +100 XP
+                    <span id="badge-m6" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
+                        🎯 Misiunea 6: +100 XP
                     </span>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="quiz-container">
-                <!-- Questions rendered by JS -->
-            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="quiz-container"></div>
 
             <!-- Final Victory Certificate Banner -->
             <div id="victory-banner" class="hidden bg-gradient-to-r from-[#0284c7] via-indigo-600 to-emerald-600 rounded-2xl p-6 sm:p-8 text-white shadow-lg text-center space-y-3">
                 <div class="text-4xl">🏆 🐳 🎉</div>
-                <h3 class="text-2xl sm:text-3xl font-extrabold">FELICITĂRI! Ai atins 500 / 500 XP!</h3>
+                <h3 class="text-2xl sm:text-3xl font-extrabold">FELICITĂRI! Ai atins 600 / 600 XP!</h3>
                 <p class="text-sm sm:text-base text-sky-100 max-w-2xl mx-auto">
-                    Ai primit titlul oficial de <strong>Docker Junior Architect</strong>! Știi să construiești imagini cu <code>Dockerfile</code>, să orchestrezi microservicii cu <code>docker-compose</code> și să faci debugging ca un adevărat inginer DevOps.
+                    Ai primit titlul oficial de <strong>Docker Junior Architect</strong>! Ai configurat Windows + WSL 2, ai construit o arhitectură cu 3 servicii (<code>web</code>, <code>worker</code>, <code>redis</code>) și ai rezolvat toate provocările!
                 </p>
             </div>
         </section>
@@ -982,9 +1172,9 @@ CMD ["python", "app.py"]</pre>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <div class="flex items-center gap-2 font-bold text-slate-700">
                 <i data-lucide="container" class="w-4 h-4 text-[#0284c7]"></i>
-                <span>Docker Academy • Lecție Interactivă & Practică</span>
+                <span>Docker Academy • Ghid Practic de la Zero pe Windows</span>
             </div>
-            <p>Sfaturi pentru oră: Folosește butonul <strong>Mod Profesor</strong> din dreapta-sus dacă vrei să vezi soluțiile ascunse.</p>
+            <p>Apasă <strong>Mod Profesor</strong> din colțul dreapta-sus dacă vrei să vezi soluțiile ascunse.</p>
         </div>
     </footer>
 
@@ -999,7 +1189,7 @@ CMD ["python", "app.py"]</pre>
         lucide.createIcons();
 
         // ==========================================
-        // 0. GAMIFICATION & TEACHER MODE SYSTEM
+        // 0. GAMIFICATION & TEACHER MODE (600 XP)
         // ==========================================
         const completedMissions = new Set();
 
@@ -1009,13 +1199,13 @@ CMD ["python", "app.py"]</pre>
 
             const totalXP = completedMissions.size * 100;
             document.getElementById('xp-display').textContent = totalXP;
-            document.getElementById('xp-bar').style.width = `${(totalXP / 500) * 100}%`;
-            document.getElementById('missions-count').textContent = `${completedMissions.size}/5`;
+            document.getElementById('xp-bar').style.width = `${(totalXP / 600) * 100}%`;
+            document.getElementById('missions-count').textContent = `${completedMissions.size}/6`;
 
             const badge = document.getElementById(`badge-m${missionId}`);
             if (badge) {
                 badge.textContent = `✅ Misiunea ${missionId}: Completă (+100 XP)`;
-                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
+                badge.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
             }
 
             const dot = document.getElementById(`nav-dot-${missionId}`);
@@ -1023,9 +1213,9 @@ CMD ["python", "app.py"]</pre>
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
             }
 
-            showToast(`🎉 Misiunea ${missionId} completată! +100 XP (Total: ${totalXP} XP)`);
+            showToast(`🎉 Misiunea ${missionId} completată! +100 XP (Total: ${totalXP} / 600 XP)`);
 
-            if (completedMissions.size === 5) {
+            if (completedMissions.size === 6) {
                 document.getElementById('victory-banner').classList.remove('hidden');
             }
         }
@@ -1045,15 +1235,8 @@ CMD ["python", "app.py"]</pre>
         }
 
         // ==========================================
-        // 1. CHAPTER 1: CHECKLIST & MISSION 1
+        // 1. CHAPTER 0: MISSION 1
         // ==========================================
-        function updateChecklist() {
-            const checkboxes = document.querySelectorAll('.win-check');
-            let checkedCount = 0;
-            checkboxes.forEach(cb => { if (cb.checked) checkedCount++; });
-            document.getElementById('checklist-badge').textContent = `${checkedCount} / 2 bifate`;
-        }
-
         function verifyMission1() {
             const val = document.getElementById('m1-input').value.trim().toLowerCase();
             const fb = document.getElementById('m1-feedback');
@@ -1065,19 +1248,94 @@ CMD ["python", "app.py"]</pre>
                 awardMissionXP(1);
             } else {
                 fb.className = 'text-xs font-bold text-rose-700 bg-rose-50 p-2.5 rounded-lg border border-rose-200';
-                fb.textContent = '❌ Încă nu! Rulează "docker run hello-world" în terminal și caută linia care începe cu "Hello from..."';
+                fb.textContent = '❌ Încă nu! Rulează "docker run --rm hello-world" și caută linia care începe cu "Hello from..."';
             }
         }
 
         // ==========================================
-        // 2. CHAPTER 2: DOCKERFILE EXPLORER & PUZZLE
+        // 2. CHAPTER 1: INTERACTIVE FOLDER TREE
+        // ==========================================
+        const treeData = {
+            compose: {
+                badge: "Fișier Principal",
+                emoji: "🎼",
+                title: "docker-compose.yml",
+                desc: "Este <strong>dirijorul orchestrei</strong>! Stă în folderul principal (<code>proiect-docker/</code>) și leagă toate cele 3 servicii împreună: îi spune lui Docker să construiască containerul <code>web</code> din folderul <code>./web</code>, containerul <code>worker</code> din folderul <code>./worker</code> și să descarce baza de date <code>redis</code>.",
+                flow: "Browser (<code>localhost:5000</code>) ➔ <strong>web</strong> ➔ salvează vizita & pune o misiune în <strong>redis</strong> ➔ <strong>worker</strong> preia misiunea și o execută!"
+            },
+            web_app: {
+                badge: "Serviciul 1: Cod Python",
+                emoji: "🌐",
+                title: "web/app.py",
+                desc: "Aplicația web scrisă în Python (Flask). Când intri pe <code>localhost:5000</code>, crește contorul de vizite în Redis și adaugă o nouă misiune în lista <code>coada_misiuni</code>.",
+                flow: "Se conectează la baza de date folosind <code>redis.Redis(host='redis', port=6379)</code>."
+            },
+            web_req: {
+                badge: "Serviciul 1: Dependențe",
+                emoji: "📋",
+                title: "web/requirements.txt",
+                desc: "Conține numele librăriilor de care are nevoie site-ul web: <code>flask</code> (pentru pagini web) și <code>redis</code> (pentru comunicarea cu baza de date).",
+                flow: "Este citit de <code>web/Dockerfile</code> în timpul comenzii <code>pip install</code>."
+            },
+            web_df: {
+                badge: "Serviciul 1: Rețetă Container",
+                emoji: "🐳",
+                title: "web/Dockerfile",
+                desc: "Îi explică lui Docker cum să împacheteze aplicația web într-un container Python 3.11 și cum să pornească serverul pe portul <code>5000</code>.",
+                flow: "Folosit de <code>docker-compose.yml</code> prin linia <code>build: ./web</code>."
+            },
+            worker_py: {
+                badge: "Serviciul 2: Cod Python",
+                emoji: "🤖",
+                title: "worker/worker.py",
+                desc: "Un script Python care rulează continuu în fundal (buclă infinită <code>while True</code>). Stă cu ochii pe coada <code>coada_misiuni</code> din Redis și, cum apare o misiune nouă, o procesează!",
+                flow: "Nu are nevoie de port deschis în browser pentru că lucrează în culise!"
+            },
+            worker_req: {
+                badge: "Serviciul 2: Dependențe",
+                emoji: "📋",
+                title: "worker/requirements.txt",
+                desc: "Conține doar librăria <code>redis</code>, deoarece robotul din fundal nu afișează pagini web — vorbește doar cu Redis!",
+                flow: "Containerele sunt ușoare pentru că fiecare instalează doar ce îi trebuie."
+            },
+            worker_df: {
+                badge: "Serviciul 2: Rețetă Container",
+                emoji: "⚙️",
+                title: "worker/Dockerfile",
+                desc: "Construiește al doilea container Python, separat de <code>web</code>, și pornește robotul cu <code>python -u worker.py</code> (flag-ul <code>-u</code> afișează mesajele instant în terminal).",
+                flow: "Folosit de <code>docker-compose.yml</code> prin linia <code>build: ./worker</code>."
+            },
+            redis_svc: {
+                badge: "Serviciul 3: Imagine Oficială",
+                emoji: "🗄️",
+                title: "redis (Imagine direct de pe Docker Hub)",
+                desc: "Pentru baza de date Redis nu scriem niciun cod și niciun Dockerfile! Docker Compose descarcă imaginea oficială <code>redis:alpine</code> direct de pe internet și o pornește.",
+                flow: "Acționează ca o cutie poștală ultra-rapidă între <code>web</code> și <code>worker</code>."
+            }
+        };
+
+        function selectTreeFile(key) {
+            document.querySelectorAll('.tree-item').forEach(el => {
+                if (el.dataset.tfile === key) el.classList.add('active');
+                else el.classList.remove('active');
+            });
+            const item = treeData[key];
+            document.getElementById('tree-badge').textContent = item.badge;
+            document.getElementById('tree-emoji').textContent = item.emoji;
+            document.getElementById('tree-title').textContent = item.title;
+            document.getElementById('tree-desc').innerHTML = item.desc;
+            document.getElementById('tree-flow').innerHTML = `<strong class="text-slate-900 block">🔗 Detaliu tehnic:</strong><span>${item.flow}</span>`;
+        }
+
+        // ==========================================
+        // 3. CHAPTER 2: DOCKERFILE EXPLORER & PUZZLE
         // ==========================================
         const dockerfileData = [
             {
                 badge: "Instrucțiunea FROM",
                 emoji: "🏗️",
                 title: "Fundația casei (Sistemul de bază)",
-                desc: "Orice container trebuie să pornească de la ceva existent. Aici îi spunem lui Docker: „Descarcă un mini-Linux care are deja instalat Python 3.11 (versiunea slim, adică ușoară și rapidă)”.",
+                desc: "Orice container trebuie să pornească de la ceva existent. Aici îi spunem lui Docker: <em>„Descarcă un mini-Linux care are deja instalat Python 3.11 (versiunea slim, adică ușoară și rapidă)”</em>.",
                 analogy: "Nu construiești o casă direct pe iarbă — mai întâi torni fundația de beton!",
                 layerLabel: "Stratul 1: Sistem Linux + Python 3.11",
                 layerColor: "bg-sky-100 border-sky-300 text-sky-900"
@@ -1095,7 +1353,7 @@ CMD ["python", "app.py"]</pre>
                 badge: "Instrucțiunea COPY (1)",
                 emoji: "📋",
                 title: "Aducem lista de librării (requirements.txt)",
-                desc: "Copiază fișierul requirements.txt de pe Windows în /app. Îl copiem separat ca Docker să țină minte librăriile în cache!",
+                desc: "Copiază fișierul requirements.txt în /app. Îl copiem separat ca Docker să țină minte librăriile în cache!",
                 analogy: "Trimiți lista de cumpărături la bucătărie înainte să aduci oalele.",
                 layerLabel: "Stratul 3: Copiat requirements.txt",
                 layerColor: "bg-purple-100 border-purple-300 text-purple-900"
@@ -1113,9 +1371,9 @@ CMD ["python", "app.py"]</pre>
                 badge: "Instrucțiunea COPY (2)",
                 emoji: "📦",
                 title: "Mutăm tot codul aplicației (. .)",
-                desc: "Primul punct (.) = folderul tău din Windows. Al doilea punct (.) = folderul /app din container. Astfel ajunge app.py în container!",
-                analogy: "Acum aduci toate lucrurile tale personale și jocurile în noua cameră.",
-                layerLabel: "Stratul 5: Codul sursă (app.py)",
+                desc: "Primul punct (.) = folderul tău din Windows. Al doilea punct (.) = folderul /app din container. Astfel ajunge codul Python în container!",
+                analogy: "Acum aduci toate lucrurile tale personale în noua cameră.",
+                layerLabel: "Stratul 5: Codul sursă (.py)",
                 layerColor: "bg-emerald-100 border-emerald-300 text-emerald-900"
             },
             {
@@ -1131,7 +1389,7 @@ CMD ["python", "app.py"]</pre>
                 badge: "Instrucțiunea CMD",
                 emoji: "🚀",
                 title: "Butonul de START al containerului!",
-                desc: "Aceasta este comanda care pornește efectiv aplicația atunci când containerul se trezește la viață: python app.py.",
+                desc: "Aceasta este comanda care pornește efectiv aplicația atunci când containerul se trezește la viață.",
                 analogy: "Apeși pe întrerupător și aprinzi lumina în casă!",
                 layerLabel: "Start Command: python app.py",
                 layerColor: "bg-teal-100 border-teal-300 text-teal-900"
@@ -1174,7 +1432,6 @@ CMD ["python", "app.py"]</pre>
 
         selectDockerfileLine(0);
 
-        // Mission 2: Reorderable Dockerfile Puzzle
         let puzzleLines = [
             { id: 'copy_all', code: 'COPY . .', tag: 'Codul sursă (se schimbă des)' },
             { id: 'copy_req', code: 'COPY requirements.txt .', tag: 'Lista de librării' },
@@ -1200,8 +1457,8 @@ CMD ["python", "app.py"]</pre>
                         <span class="block text-[10px] font-sans text-slate-500">${item.tag}</span>
                     </div>
                     <div class="flex items-center gap-1">
-                        <button onclick="movePuzzleLine(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-1.5 rounded bg-white border border-slate-300 hover:bg-sky-50 disabled:opacity-30" title="Mută sus">▲</button>
-                        <button onclick="movePuzzleLine(${index}, 1)" ${index === puzzleLines.length - 1 ? 'disabled' : ''} class="p-1.5 rounded bg-white border border-slate-300 hover:bg-sky-50 disabled:opacity-30" title="Mută jos">▼</button>
+                        <button onclick="movePuzzleLine(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-1.5 rounded bg-white border border-slate-300 hover:bg-sky-50 disabled:opacity-30">▲</button>
+                        <button onclick="movePuzzleLine(${index}, 1)" ${index === puzzleLines.length - 1 ? 'disabled' : ''} class="p-1.5 rounded bg-white border border-slate-300 hover:bg-sky-50 disabled:opacity-30">▼</button>
                     </div>
                 `;
                 container.appendChild(row);
@@ -1226,43 +1483,35 @@ CMD ["python", "app.py"]</pre>
                 badge.className = 'px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono text-xs font-bold';
                 badge.textContent = '⚡ Timp Build Curent: 1.8s (SUPER RAPID - Cached!)';
                 fb.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-900 font-semibold';
-                fb.innerHTML = '🎉 <strong>GENIAL!</strong> Acum Docker păstrează librăriile în cache și reconstruiește aplicația în 1.8 secunde ori de câte ori modifici <code>app.py</code>!';
+                fb.innerHTML = '🎉 <strong>GENIAL!</strong> Acum Docker păstrează librăriile în cache și reconstruiește aplicația în 1.8 secunde!';
                 awardMissionXP(2);
             } else {
                 fb.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-900 font-semibold';
-                fb.innerHTML = '⚠️ <strong>Încă are un bug!</strong> Asigură-te că: 1) copiezi <code>requirements.txt</code>, 2) rulezi <code>pip install</code>, 3) copiezi codul <code>COPY . .</code> și 4) la final ai <code>CMD</code>.';
+                fb.innerHTML = '⚠️ <strong>Încă are un bug!</strong> Ordinea optimă este: <code>COPY requirements.txt .</code> ➔ <code>RUN pip install...</code> ➔ <code>COPY . .</code> ➔ <code>CMD</code>.';
             }
         }
 
         renderPuzzle();
 
         // ==========================================
-        // 3. CHAPTER 3: COMPOSE, SIMULATOR & SABOTAGE
+        // 4. CHAPTER 3: 3-SERVICE SIMULATOR
         // ==========================================
         const composeData = [
             {
-                title: "services: — Lista membrilor echipei",
-                desc: "Aici definim toate containerele care fac parte din aplicația noastră. Fiecare serviciu va deveni un container separat, dar conectat într-o rețea privată comună."
+                title: "services: — Lista celor 3 containere",
+                desc: "Aici definim toate cele 3 containere ale aplicației: redis, web și worker. Docker Compose le pune automat în aceeași rețea privată ca să își poată vorbi pe nume!"
             },
             {
-                title: "web: & build: . — Construiește aplicația noastră Python",
-                desc: "Primul serviciu se numește „web”. Cuvântul „build: .” îi spune lui Docker Compose să caute Dockerfile-ul din folderul curent și să construiască imaginea."
+                title: "redis: — Baza de date și coada de misiuni",
+                desc: "Pornește prima. Atât web cât și worker se conectează la ea folosind adresa host='redis' și portul 6379."
             },
             {
-                title: "ports: \"5000:5000\" — Podul între Windows și Container",
-                desc: "Conectează portul 5000 de pe Windows (stânga) cu portul 5000 din container (dreapta), ca să poți deschide localhost:5000 în browser."
+                title: "web: — Serverul Python Flask (build: ./web)",
+                desc: "Caută Dockerfile-ul în sub-folderul ./web, deschide portul 5000 către Windows și așteaptă ca redis să pornească primul (depends_on)."
             },
             {
-                title: "volumes: .:/app — Sincronizare live a codului",
-                desc: "Leagă folderul tău din VS Code (.) cu folderul /app din container pentru ca modificările din cod să fie vizibile imediat."
-            },
-            {
-                title: "depends_on: - redis — Ordinea de pornire",
-                desc: "Îi spune lui Docker să pornească mai întâi baza de date redis înainte de a porni site-ul web."
-            },
-            {
-                title: "redis: & image: \"redis:alpine\" — Imagine oficială gata făcută",
-                desc: "Descarcă direct baza de date Redis de pe Docker Hub. Python se va conecta la ea folosind chiar numele serviciului: host='redis'!"
+                title: "worker: — Robotul Python din fundal (build: ./worker)",
+                desc: "Caută Dockerfile-ul în sub-folderul ./worker. Nu are nevoie de ports deoarece nu este accesat din browser, ci lucrează doar cu Redis!"
             }
         ];
 
@@ -1278,8 +1527,10 @@ CMD ["python", "app.py"]</pre>
         let simState = {
             webRunning: false,
             redisRunning: false,
+            workerRunning: false,
             visits: 0,
-            sabotageTriggered: false
+            queue: 0,
+            workerDone: 0
         };
 
         function logSim(text, colorClass = "text-slate-200") {
@@ -1296,38 +1547,37 @@ CMD ["python", "app.py"]</pre>
         }
 
         function updateSimUI() {
-            const boxWeb = document.getElementById('box-web');
-            const statusWeb = document.getElementById('status-web');
-            const boxRedis = document.getElementById('box-redis');
-            const statusRedis = document.getElementById('status-redis');
+            const setBox = (boxId, statusId, isOn, activeBorder) => {
+                const box = document.getElementById(boxId);
+                const st = document.getElementById(statusId);
+                if (isOn) {
+                    box.classList.remove('border-slate-200');
+                    box.classList.add(activeBorder);
+                    st.textContent = 'ACTIV';
+                    st.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+                } else {
+                    box.classList.remove(activeBorder);
+                    box.classList.add('border-slate-200');
+                    st.textContent = 'OPRIT';
+                    st.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500';
+                }
+            };
+
+            setBox('box-web', 'status-web', simState.webRunning, 'border-sky-400');
+            setBox('box-redis', 'status-redis', simState.redisRunning, 'border-rose-400');
+            setBox('box-worker', 'status-worker', simState.workerRunning, 'border-purple-400');
+
             const netStatus = document.getElementById('network-status');
-
-            if (simState.webRunning) {
-                boxWeb.classList.replace('border-slate-200', 'border-sky-400');
-                statusWeb.textContent = 'ACTIV';
-                statusWeb.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
-            } else {
-                boxWeb.classList.replace('border-sky-400', 'border-slate-200');
-                statusWeb.textContent = 'OPRIT';
-                statusWeb.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500';
-            }
-
-            if (simState.redisRunning) {
-                boxRedis.classList.replace('border-slate-200', 'border-rose-400');
-                statusRedis.textContent = 'ACTIV';
-                statusRedis.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
-            } else {
-                boxRedis.classList.replace('border-rose-400', 'border-slate-200');
-                statusRedis.textContent = 'OPRIT';
-                statusRedis.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500';
-            }
-
-            if (simState.webRunning || simState.redisRunning) {
+            if (simState.webRunning || simState.redisRunning || simState.workerRunning) {
                 netStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Rețea Activă`;
                 netStatus.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
             } else {
                 netStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span> Rețea Opritǎ`;
                 netStatus.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600';
+            }
+
+            if (simState.webRunning && simState.redisRunning && simState.workerRunning) {
+                markSabotageStep(1);
             }
         }
 
@@ -1355,79 +1605,115 @@ CMD ["python", "app.py"]</pre>
             }
         }
 
-        function simComposeUpAll() {
-            logSim("$ docker-compose up --build", "text-emerald-400 font-bold");
-            simState.redisRunning = true;
-            simState.webRunning = true;
-            updateSimUI();
-            markSabotageStep(1);
-            logSim("[+] Container proiect-redis-1  Started (port 6379)", "text-rose-300");
-            logSim("[+] Container proiect-web-1    Started (0.0.0.0:5000->5000/tcp)", "text-sky-300");
-            setPacketBanner("✅ Ambele containere sunt ACTIVE! Încearcă acum să dai <strong>stop redis</strong> pentru Misiunea 3!", "success");
+        function processWorkerQueue() {
+            if (simState.workerRunning && simState.redisRunning && simState.queue > 0) {
+                setTimeout(() => {
+                    if (!simState.workerRunning || !simState.redisRunning) return;
+                    simState.queue -= 1;
+                    simState.workerDone += 1;
+                    document.getElementById('redis-queue').textContent = simState.queue;
+                    document.getElementById('worker-done').textContent = simState.workerDone;
+                    logSim(`worker-1 | ✅ GATA! Am rezolvat Misiunea #${simState.workerDone} din coada Redis!`, "text-purple-300");
+                }, 650);
+            }
         }
 
         function simStartSingle(service) {
             if (service === 'redis') {
-                logSim("$ docker-compose up redis", "text-rose-400 font-bold");
+                logSim("$ docker compose up -d redis", "text-rose-400 font-bold");
                 simState.redisRunning = true;
                 updateSimUI();
-                logSim("[+] Container proiect-redis-1  Started", "text-rose-300");
-                setPacketBanner("🗄️ Serviciul <strong>redis</strong> a fost repornit!", "active");
+                logSim("[+] Container proiect-redis-1   Started (port 6379)", "text-rose-300");
+                setPacketBanner("🗄️ <strong>redis</strong> este activ! Acum pornește <strong>2. up worker</strong>!", "active");
+                processWorkerQueue();
+            } else if (service === 'worker') {
+                logSim("$ docker compose up --build -d worker", "text-purple-400 font-bold");
+                if (!simState.redisRunning) {
+                    logSim("ℹ️ depends_on: worker are nevoie de redis -> pornim mai întâi redis!", "text-amber-300");
+                    simState.redisRunning = true;
+                }
+                simState.workerRunning = true;
+                updateSimUI();
+                logSim("[+] Container proiect-worker-1  Started", "text-purple-300");
+                logSim("worker-1 | 🤖 Robotul Worker a pornit și așteaptă misiuni...", "text-purple-200");
+                setPacketBanner("🤖 <strong>worker</strong> ascultă coada Redis! Acum pornește <strong>3. up web</strong>!", "active");
+                processWorkerQueue();
             } else if (service === 'web') {
-                logSim("$ docker-compose up web", "text-sky-400 font-bold");
+                logSim("$ docker compose up --build -d web", "text-sky-400 font-bold");
                 if (!simState.redisRunning) {
                     logSim("ℹ️ depends_on: web are nevoie de redis -> pornim mai întâi redis!", "text-amber-300");
                     simState.redisRunning = true;
                 }
                 simState.webRunning = true;
                 updateSimUI();
-                logSim("[+] Container proiect-web-1    Started", "text-sky-300");
-                setPacketBanner("✅ Datorită <code>depends_on</code>, Docker a pornit atât <strong>redis</strong> cât și <strong>web</strong>!", "success");
+                logSim("[+] Container proiect-web-1     Started (0.0.0.0:5000->5000/tcp)", "text-sky-300");
+                setPacketBanner("🌐 <strong>web</strong> este activ! Apasă <strong>Vizitează Site-ul</strong> ca să trimiți misiuni către worker!", "success");
             }
+        }
+
+        function simComposeUpAll() {
+            logSim("$ docker compose up --build -d", "text-emerald-400 font-bold");
+            simState.redisRunning = true;
+            simState.workerRunning = true;
+            simState.webRunning = true;
+            updateSimUI();
+            logSim("[+] Container proiect-redis-1   Started", "text-rose-300");
+            logSim("[+] Container proiect-worker-1  Started", "text-purple-300");
+            logSim("[+] Container proiect-web-1     Started", "text-sky-300");
+            setPacketBanner("✅ Toate cele 3 servicii sunt ACTIVE! Apasă <strong>Vizitează Site-ul</strong>!", "success");
+            processWorkerQueue();
         }
 
         function simStopSingle(service) {
             if (service === 'redis') {
-                logSim("$ docker-compose stop redis", "text-amber-400 font-bold");
+                logSim("$ docker compose stop redis", "text-amber-400 font-bold");
                 simState.redisRunning = false;
                 updateSimUI();
-                logSim("[-] Container proiect-redis-1  Stopped", "text-rose-400");
-                setPacketBanner("💥 AI OPRIT REDIS! Apasă acum pe <strong>Trimite Request</strong> ca să vezi ce pățește Python!", "error");
+                logSim("[-] Container proiect-redis-1   Stopped", "text-rose-400");
+                if (simState.workerRunning) {
+                    logSim("worker-1 | redis.exceptions.ConnectionError: Connection closed by server.", "text-rose-400");
+                }
+                setPacketBanner("💥 AI OPRIT REDIS! Apasă acum <strong>Vizitează Site-ul</strong> pentru Misiunea 3!", "error");
             }
         }
 
         function simComposeDown() {
-            logSim("$ docker-compose down", "text-amber-400 font-bold");
+            logSim("$ docker compose down", "text-amber-400 font-bold");
             simState.webRunning = false;
             simState.redisRunning = false;
+            simState.workerRunning = false;
             updateSimUI();
-            document.getElementById('web-response-preview').textContent = '—';
-            logSim("[-] Stopping & removing containers ... done", "text-slate-400");
-            setPacketBanner("🛑 Containerele au fost oprite.", "neutral");
+            logSim("[-] Stopping & removing all 3 containers ... done", "text-slate-400");
+            setPacketBanner("🛑 Toate containerele au fost oprite.", "neutral");
         }
 
         function simulateHttpRequest() {
             if (!simState.webRunning) {
-                logSim("❌ Browser: ERR_CONNECTION_REFUSED pe localhost:5000 (Containerul web e oprit!)", "text-rose-400");
-                setPacketBanner("⚠️ Site-ul <strong>web</strong> este oprit! Pornește-l cu <code>compose up</code>.", "error");
+                logSim("❌ Browser: ERR_CONNECTION_REFUSED pe localhost:5000 (Serviciul web e oprit!)", "text-rose-400");
+                setPacketBanner("⚠️ Serviciul <strong>web</strong> este oprit! Apasă <strong>3. up web</strong>.", "error");
                 return;
             }
 
             if (!simState.redisRunning) {
-                simState.sabotageTriggered = true;
                 markSabotageStep(2);
-                document.getElementById('web-response-preview').textContent = '500 ERROR';
-                logSim("web-1   | GET / HTTP/1.1 -> Conectare la redis:6379...", "text-sky-300");
-                logSim("web-1   | redis.exceptions.ConnectionError: Error 111 connecting to redis:6379. Connection refused.", "text-rose-400 font-bold");
+                logSim("web-1    | GET / HTTP/1.1 -> Conectare la redis:6379...", "text-sky-300");
+                logSim("web-1    | redis.exceptions.ConnectionError: Error 111 connecting to redis:6379. Connection refused.", "text-rose-400 font-bold");
                 setPacketBanner("💥 CRASH! <code>ConnectionError: redis:6379</code>! Acum răspunde la întrebarea din Misiunea 3!", "error");
                 return;
             }
 
             simState.visits += 1;
+            simState.queue += 1;
             document.getElementById('redis-counter').textContent = simState.visits;
-            document.getElementById('web-response-preview').textContent = `Vizite: ${simState.visits}`;
-            setPacketBanner(`✅ 200 OK! Browser ➡️ <strong>web</strong> ➡️ <strong>redis:6379</strong> (Vizite: ${simState.visits})`, "success");
-            logSim(`web-1   | 200 OK -> Pagină trimisă (Vizite: ${simState.visits})`, "text-emerald-400");
+            document.getElementById('redis-queue').textContent = simState.queue;
+            logSim(`web-1    | 200 OK -> Vizită #${simState.visits} salvată + Misiune trimisă în Redis!`, "text-emerald-400");
+
+            if (simState.workerRunning) {
+                setPacketBanner(`✅ <strong>web</strong> ➔ <strong>redis</strong> ➔ <strong>worker</strong> procesează Misiunea #${simState.visits}...`, "success");
+                processWorkerQueue();
+            } else {
+                setPacketBanner(`⏳ Misiunea #${simState.visits} așteaptă în <strong>redis</strong> (Pornește <strong>2. up worker</strong> ca să fie rezolvată!)`, "active");
+            }
         }
 
         function answerSabotageQuiz(optIdx, btn) {
@@ -1438,62 +1724,57 @@ CMD ["python", "app.py"]</pre>
                 btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
                 markSabotageStep(3);
                 fb.className = 'text-xs font-bold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200';
-                fb.textContent = '🎉 Corect! În microservicii, fiecare container are propriul rol. Când Redis cade, Python primește ConnectionError. Nu uita să apeși "up redis" ca să repari aplicația!';
+                fb.textContent = '🎉 Corect! Redis este baza de date centrală prin care comunică atât web cât și worker. Apasă "1. up redis" ca să repari tot!';
                 awardMissionXP(3);
             } else {
                 btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
                 fb.className = 'text-xs font-bold text-rose-700 bg-rose-50 p-2.5 rounded-lg border border-rose-200';
-                fb.textContent = '❌ Mai încearcă! Uită-te la eroarea roșie din terminalul simulatorului.';
+                fb.textContent = '❌ Mai încearcă! Uită-te la eroarea din terminalul simulatorului.';
             }
         }
 
         // ==========================================
-        // 4. CHAPTER 4: MISSION 4 (PORT & MEMORY)
+        // 5. CHAPTER 4: GAMER TAG & MISSIONS 4 & 5
         // ==========================================
-        let m4PortDone = false;
-        let m4MemDone = false;
+        function updateGamerTag(val) {
+            const clean = val.trim() || "Campion";
+            document.getElementById('code-gamer-tag').textContent = clean;
+            document.getElementById('code-gamer-tag-2').textContent = clean;
+        }
 
-        function checkMission4Port() {
-            const val = document.getElementById('m4-port-input').value.trim().toLowerCase();
-            const fb = document.getElementById('m4-port-feedback');
+        function checkMission4Worker(emoji, btn) {
+            const fb = document.getElementById('m4-feedback');
+            fb.classList.remove('hidden');
+
+            if (emoji === '✅') {
+                btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+                fb.className = 'text-xs font-bold text-emerald-700';
+                fb.textContent = '🎉 Exact! "✅ GATA! Am rezolvat: Misiunea #..." — Cele 3 containere ale tale comunică live pe PC-ul tău!';
+                awardMissionXP(4);
+            } else {
+                btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                fb.className = 'text-xs font-bold text-rose-700';
+                fb.textContent = '❌ Uită-te în worker/worker.py la ultima linie print(...)!';
+            }
+        }
+
+        function checkMission5Port() {
+            const val = document.getElementById('m5-port-input').value.trim().toLowerCase();
+            const fb = document.getElementById('m5-feedback');
             fb.classList.remove('hidden');
 
             if (val.includes('8080')) {
-                m4PortDone = true;
                 fb.className = 'text-xs font-bold text-emerald-700';
-                fb.textContent = '✅ Exact! 8080 (stânga) este portul de pe Windows, iar 5000 (dreapta) rămâne portul din container.';
-                checkMission4Complete();
+                fb.textContent = '🎉 Exact! localhost:8080 (stânga = portul Windows Host, dreapta = portul containerului).';
+                awardMissionXP(5);
             } else {
                 fb.className = 'text-xs font-bold text-rose-700';
                 fb.textContent = '❌ Nu chiar! Uită-te la primul număr din "8080:5000".';
             }
         }
 
-        function checkMission4Memory(idx, btn) {
-            const fb = document.getElementById('m4-mem-feedback');
-            fb.classList.remove('hidden');
-
-            if (idx === 0) {
-                m4MemDone = true;
-                btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
-                fb.className = 'text-xs font-bold text-emerald-700';
-                fb.textContent = '✅ Corect! Containerele sunt temporare (stateless). Când dai "down", memoria lor se curăță.';
-                checkMission4Complete();
-            } else {
-                btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
-                fb.className = 'text-xs font-bold text-rose-700';
-                fb.textContent = '❌ Greșit! Încearcă cealaltă variantă.';
-            }
-        }
-
-        function checkMission4Complete() {
-            if (m4PortDone && m4MemDone) {
-                awardMissionXP(4);
-            }
-        }
-
         // ==========================================
-        // 5. CLIPBOARD HELPER (IFRAME SAFE)
+        // 6. CLIPBOARD HELPER (IFRAME SAFE)
         // ==========================================
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -1531,58 +1812,58 @@ CMD ["python", "app.py"]</pre>
         }
 
         // ==========================================
-        // 6. CHAPTER 5: BOSS BATTLE QUIZ (5 QUESTIONS)
+        // 7. CHAPTER 5: BOSS BATTLE QUIZ (5 QUESTIONS)
         // ==========================================
         const quizQuestions = [
             {
-                q: "1. Ai adăugat o librărie nouă în requirements.txt, dar când rulezi «docker-compose up» Python spune ModuleNotFoundError. Ce ai uitat?",
+                q: "1. Ai modificat codul în web/app.py, dar în browser apare tot versiunea veche. Ce comandă reconstruiește imaginea?",
                 options: [
-                    "Să adaugi --build (docker-compose up --build)",
-                    "Să dai restart la Windows",
-                    "Să ștergi fișierul app.py"
+                    "docker compose up --build -d web",
+                    "wsl --status",
+                    "docker ps"
                 ],
                 correct: 0,
-                explanation: "Fără --build, Docker refolosește imaginea veche în care librăria nouă nu era instalată!"
+                explanation: "Flag-ul --build îi spune lui Docker să refacă imaginea cu noul cod!"
             },
             {
-                q: "2. Care este diferența dintre o Imagine Docker și un Container?",
+                q: "2. Care este scurtătura ca să deschizi Terminalul Integrat direct în Visual Studio Code?",
                 options: [
-                    "Nu există nicio diferență",
-                    "Imaginea este rețeta/matrița statică, iar Containerul este instanța vie care rulează",
-                    "Containerul este doar pentru Windows, Imaginea doar pentru Mac"
+                    "Alt + F4",
+                    "Ctrl + ~ (sau Terminal -> New Terminal)",
+                    "Ctrl + Z"
                 ],
                 correct: 1,
-                explanation: "Exact! Dintr-o singură Imagine poți porni oricâte Containere identice dorești."
+                explanation: "Ctrl + ~ deschide terminalul integrat chiar în folderul proiectului tău!"
             },
             {
-                q: "3. În docker-compose.yml scrie ports: - \"3000:5000\". Ce port scrii în Browser pe Windows?",
+                q: "3. De ce serviciul worker nu are secțiunea «ports:» în docker-compose.yml?",
                 options: [
-                    "localhost:5000",
-                    "localhost:3000",
-                    "localhost:6379"
+                    "Pentru că worker nu este un site accesat din browser, ci lucrează în fundal cu Redis",
+                    "Pentru că am uitat să o scriem și dă eroare",
+                    "Pentru că Python nu suportă porturi"
                 ],
-                correct: 1,
-                explanation: "Primul număr (3000) este întotdeauna portul de pe calculatorul tău (Host)!"
+                correct: 0,
+                explanation: "Doar serviciile pe care le accesezi din exterior (ca site-ul web) au nevoie de mapare de porturi!"
             },
             {
-                q: "4. Cum știe codul Python (app.py) unde să găsească baza de date Redis?",
+                q: "4. Cum știe worker/worker.py unde să găsească baza de date Redis?",
                 options: [
                     "Folosește numele serviciului din docker-compose.yml (host='redis')",
                     "Caută pe Google adresa IP",
-                    "Prin Bluetooth"
+                    "Prin cablu USB"
                 ],
                 correct: 0,
                 explanation: "Docker Compose are un DNS intern care rezolvă automat numele serviciului (redis) către containerul corect."
             },
             {
-                q: "5. Ce face instrucțiunea «depends_on: - redis» în docker-compose.yml?",
+                q: "5. Ce comandă oprește și șterge toate cele 3 containere când ai terminat ora?",
                 options: [
-                    "Șterge baza de date Redis",
-                    "Se asigură că serviciul redis pornește înaintea serviciului web",
-                    "Traduce codul Python în JavaScript"
+                    "docker compose down",
+                    "docker run hello-world",
+                    "code ."
                 ],
-                correct: 1,
-                explanation: "Controlează ordinea de pornire a microserviciilor!"
+                correct: 0,
+                explanation: "docker compose down oprește și curăță frumos toate containerele proiectului!"
             }
         ];
 
@@ -1643,7 +1924,7 @@ CMD ["python", "app.py"]</pre>
             feedback.classList.remove('hidden');
 
             if (answeredSet.size === quizQuestions.length) {
-                awardMissionXP(5);
+                awardMissionXP(6);
             }
         }
 
